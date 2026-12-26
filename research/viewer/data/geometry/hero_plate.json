@@ -1,0 +1,18 @@
+{
+  "origin": {
+    "id": "hero",
+    "frame": 199,
+    "source": "77077e0edda7d4f37539d1d6cfb21e5cffcdc36fb97566d2a915f52ab7cc3cc4",
+    "index": 198,
+    "version": "phase",
+    "fps": 24.0,
+    "model": "full",
+    "grid": [
+      "input",
+      "native",
+      "actual",
+      "projected"
+    ]
+  },
+  "sha256": "cdaceefb3ba82bfa543558b619d95a9bba2446cbb7a38275c9124e5ea24d5ebb"
+}

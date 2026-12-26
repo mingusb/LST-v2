@@ -1,0 +1,42 @@
+{
+  "file": "Motion.lean",
+  "sha256": "178ed9c7d28ea9829d12d83b80d729ecff90585409174d39e71124561f283155",
+  "lean": "Lean (version 4.8.0, x86_64-w64-windows-gnu, commit df668f00e6c0, Release)",
+  "public_theorems": 12,
+  "dependencies": {
+    "Motion.Arithmetic.point": [],
+    "Motion.Arithmetic.addIn": [],
+    "Motion.Arithmetic.mulIn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Motion.Arithmetic.rootIn": [
+      "propext"
+    ],
+    "Motion.Arithmetic.disjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Motion.twelve_cases": [],
+    "Motion.speedIn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Motion.incompatible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Motion.two_windows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Motion.Continuation.extend": [],
+    "Motion.Continuation.any_stream": [],
+    "Motion.Continuation.distinct": []
+  }
+}

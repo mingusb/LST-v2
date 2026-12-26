@@ -1,0 +1,118 @@
+{
+  "file": "PowerSpectrum.lean",
+  "sha256": "3e5990a83b55e82d1269877b206fd62bd08681d3c39d49ae6214e26f8f362754",
+  "lean": "Lean (version 4.8.0, x86_64-w64-windows-gnu, commit df668f00e6c0, Release)",
+  "public_theorems": 26,
+  "dependencies": {
+    "PowerSpectrum.reverse": [],
+    "PowerSpectrum.agree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PowerSpectrum.zero_total": [],
+    "PowerSpectrum.linear": [],
+    "PowerSpectrum.transpose": [],
+    "PowerSpectrum.single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PowerSpectrum.reindex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PowerSpectrum.mod_product": [
+      "propext"
+    ],
+    "PowerSpectrum.affine_phase": [
+      "propext"
+    ],
+    "PowerSpectrum.translated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PowerSpectrum.negative_phase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PowerSpectrum.reflected": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "PowerSpectrum.half": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "PowerSpectrum.shifted": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "PowerSpectrum.clock_channels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PowerSpectrum.bit_channels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PowerSpectrum.bin_lt": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "PowerSpectrum.folded_phase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PowerSpectrum.combine_bins": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PowerSpectrum.clock_bins": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "PowerSpectrum.bit_bins": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "PowerSpectrum.remap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PowerSpectrum.normalized": [
+      "Quot.sound",
+      "propext",
+      "Classical.choice"
+    ],
+    "PowerSpectrum.clock": [
+      "Quot.sound",
+      "propext",
+      "Classical.choice"
+    ],
+    "PowerSpectrum.swap_bit": [
+      "Quot.sound",
+      "propext",
+      "Classical.choice"
+    ],
+    "PowerSpectrum.fixed": [
+      "Quot.sound",
+      "propext",
+      "Classical.choice"
+    ]
+  }
+}

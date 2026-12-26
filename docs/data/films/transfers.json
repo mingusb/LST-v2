@@ -1,0 +1,224 @@
+{
+  "hero": {
+    "master": {
+      "sha256": "b0c60c35189176f9e408a5b789803f6e9f263167f65fa4e471c5a278890ac4ff",
+      "n": 216,
+      "bytes": 10095044,
+      "crf": 18.0,
+      "preset": "slow",
+      "threads": 1,
+      "source": "first_light.mp4",
+      "encoding": 1
+    },
+    "sha256": "bb46bd841f6aba69003ee5461df83c3573e83161865b3f14148ab16358496a85",
+    "bytes": 6666931,
+    "comparison": {
+      "ssim": {
+        "minimum": 0.972542,
+        "mean": 0.9816279351851852,
+        "perfect": 0,
+        "worst_frame": 46
+      },
+      "luma": {
+        "minimum": 0.965356,
+        "mean": 0.9780082916666666,
+        "perfect": 0,
+        "worst_frame": 190
+      },
+      "psnr": {
+        "minimum": 40.43,
+        "mean": 42.879953703703706,
+        "perfect": 0,
+        "worst_frame": 63
+      }
+    },
+    "width": 960,
+    "height": 480,
+    "fps": 24.0
+  },
+  "north": {
+    "master": {
+      "sha256": "cddd1df9f34576f646b59733f7fe7cd8c7bb9aa0e8aa7b254c83c3815e052c29",
+      "n": 864,
+      "bytes": 71908915,
+      "crf": 18.0,
+      "preset": "slow",
+      "threads": 1,
+      "source": "northern_passage.mp4",
+      "encoding": 1
+    },
+    "sha256": "750915afa0b5db596d8188ac1ace115c57020afcc5d9d052db2e396cf9143a4d",
+    "bytes": 47527197,
+    "comparison": {
+      "ssim": {
+        "minimum": 0.964505,
+        "mean": 0.9816411597222222,
+        "perfect": 0,
+        "worst_frame": 46
+      },
+      "luma": {
+        "minimum": 0.950635,
+        "mean": 0.9757802685185185,
+        "perfect": 0,
+        "worst_frame": 46
+      },
+      "psnr": {
+        "minimum": 40.85,
+        "mean": 43.54100694444445,
+        "perfect": 0,
+        "worst_frame": 561
+      }
+    },
+    "width": 1280,
+    "height": 640,
+    "fps": 24.0
+  },
+  "burn": {
+    "master": {
+      "sha256": "8f7e043a862836d0822c0206dca1cbddb1ee3a52eb364e094f306406d13c9e80",
+      "n": 528,
+      "bytes": 49349771,
+      "crf": 18.0,
+      "preset": "slow",
+      "threads": 1,
+      "source": "ignition.mp4",
+      "encoding": 1
+    },
+    "sha256": "6be9dc0c40b7dba14071d9ede5a2889ae453512b5987a73fa8732a1b66da073e",
+    "bytes": 32400858,
+    "comparison": {
+      "ssim": {
+        "minimum": 0.962911,
+        "mean": 0.9785139924242424,
+        "perfect": 0,
+        "worst_frame": 518
+      },
+      "luma": {
+        "minimum": 0.950845,
+        "mean": 0.973321293560606,
+        "perfect": 0,
+        "worst_frame": 518
+      },
+      "psnr": {
+        "minimum": 39.88,
+        "mean": 42.95454545454545,
+        "perfect": 0,
+        "worst_frame": 314
+      }
+    },
+    "width": 1280,
+    "height": 640,
+    "fps": 24.0
+  },
+  "round": {
+    "master": {
+      "sha256": "3c4d3a7d30adab9ff047555c6c86ee7f6189c9ca1dff91ea11bc44e23372cfa4",
+      "n": 360,
+      "bytes": 47319064,
+      "crf": 18.0,
+      "preset": "slow",
+      "threads": 1,
+      "source": "umbra.mp4",
+      "encoding": 1
+    },
+    "sha256": "d951ba98a8c8fd693ab206291c9b524c21f0571e8c495d7fad640fb0df524582",
+    "bytes": 30787371,
+    "comparison": {
+      "ssim": {
+        "minimum": 0.967713,
+        "mean": 0.9846939305555557,
+        "perfect": 0,
+        "worst_frame": 333
+      },
+      "luma": {
+        "minimum": 0.956215,
+        "mean": 0.9811061694444444,
+        "perfect": 0,
+        "worst_frame": 359
+      },
+      "psnr": {
+        "minimum": 41.42,
+        "mean": 44.705555555555556,
+        "perfect": 0,
+        "worst_frame": 333
+      }
+    },
+    "width": 1920,
+    "height": 960,
+    "fps": 24.0
+  },
+  "slingshot": {
+    "master": {
+      "sha256": "9be63d730464ed54aadb46d0ceb1ce7343ba4d1f0d86e586d887290b021b111d",
+      "n": 384,
+      "bytes": 52974467,
+      "crf": 18.0,
+      "preset": "slow",
+      "threads": 1,
+      "source": "slingshot.mp4",
+      "encoding": 1
+    },
+    "sha256": "75912b570ab9d1800b87579f3b8ef23ea6ed3b162592ed8939e64ff7af6e8674",
+    "bytes": 35413566,
+    "comparison": {
+      "ssim": {
+        "minimum": 0.968267,
+        "mean": 0.9823595911458334,
+        "perfect": 0,
+        "worst_frame": 46
+      },
+      "luma": {
+        "minimum": 0.958845,
+        "mean": 0.9776775416666666,
+        "perfect": 0,
+        "worst_frame": 46
+      },
+      "psnr": {
+        "minimum": 41.0,
+        "mean": 43.798177083333336,
+        "perfect": 0,
+        "worst_frame": 46
+      }
+    },
+    "width": 1600,
+    "height": 800,
+    "fps": 24.0
+  },
+  "eclipse": {
+    "master": {
+      "sha256": "27d97f308204a0641dd7cfde42f2a78528759bdc335189c7d4b84ab7921d91bb",
+      "n": 300,
+      "bytes": 33522237,
+      "crf": 18.0,
+      "preset": "slow",
+      "threads": 1,
+      "source": "eclipse.mp4",
+      "encoding": 1
+    },
+    "sha256": "3ce8a29178b5531a0c26fa2b23690124c0f83af01683a0e807a50b1f9d7771cc",
+    "bytes": 20292870,
+    "comparison": {
+      "ssim": {
+        "minimum": 0.966974,
+        "mean": 0.97992372,
+        "perfect": 0,
+        "worst_frame": 250
+      },
+      "luma": {
+        "minimum": 0.954749,
+        "mean": 0.9724846133333334,
+        "perfect": 0,
+        "worst_frame": 238
+      },
+      "psnr": {
+        "minimum": 40.32,
+        "mean": 44.8916,
+        "perfect": 0,
+        "worst_frame": 286
+      }
+    },
+    "width": 1600,
+    "height": 800,
+    "fps": 24.0
+  }
+}

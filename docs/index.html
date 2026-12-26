@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Probe films · LST Flight Lab</title><meta name="description" content="Fly past the luminous disk and into a black hole. Compare ray-traced films with the Liquid State Transformer’s predictions, frame by frame."><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="cinema.css"><link rel="stylesheet" href="shadow.css"></head>
+<body><div class="shell"><header><a class="brand" href="index.html" aria-label="Liquid State Transformer"><svg viewBox="0 0 38 32" aria-hidden="true"><circle cx="19" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="19" cy="16" rx="18" ry="4.5" fill="none" stroke="currentColor" stroke-width="1.45" transform="rotate(-23 19 16)"/><circle cx="27" cy="8" r="2" fill="#ffd291"/></svg>LST <span>Flight Lab</span></a><nav><a aria-current="page" href="index.html">Films</a><a href="study.html">Ablations</a><a href="criticality.html">Criticality</a><a href="controllers.html">Control</a><a href="lorenz.html">Lorenz-96</a><a href="paper.html">Paper</a></nav><a class="projectSource" href="https://github.com/mingusb/LST-v2">GitHub ↗</a></header>
+<main>
+<section class="intro row resp opening">
+ <div><div class="overline">A camera in Kerr spacetime</div>
+ <h1 id="title">Through the event horizon</h1></div>
+ <div class="controls">
+  <label class="stack"><span>Flight</span><select id="flight"></select></label>
+  <label class="stack"><span>Compare</span><select id="layout"><option value="wipe">Wipe</option><option value="pair">Side by side</option><option value="solo">Single view</option><option value="error">Pixel difference</option></select></label>
+ </div>
+</section>
+<div class="flightGrid">
+ <section id="console">
+  <div class="sourceBar">
+   <label><span class="amber">A</span><select id="left" aria-label="Source A"></select></label>
+   <button aria-label="Swap sources" title="Swap sources" id="swap" class="small">⇄</button>
+   <label><select id="right" aria-label="Source B"></select><span class="water">B</span></label>
+  </div>
+  <div class="lens" id="lens">
+   <video id="movie" muted playsinline preload="auto" aria-hidden="true"></video>
+   <canvas id="screen" width="1280" height="640" aria-label="Synchronized model and simulated views"></canvas>
+   <div id="blade" aria-hidden="true"><i>‹ ›</i></div>
+   <input type="range" aria-label="Drag to reveal either view" id="wipe" min="0" max="1000" value="500">
+   <div id="loading" role="status">Loading the flight…</div>
+   <div class="comparisonTag" id="leftTag"></div><div class="comparisonTag" id="rightTag"></div>
+   <div class="comparisonTag" id="errTag">Absolute RGB difference</div>
+  </div>
+  <div class="timeline">
+   <div class="progressLine"><i id="head"></i><span id="truthMark"></span><span id="predictMark"></span></div>
+   <input class="full" id="time" type="range" min="1" max="215" value="1" aria-label="Forecast target exposure">
+   <figure id="seekCard" aria-hidden="true" hidden>
+    <canvas width="192" height="96" id="seekImage"></canvas>
+    <figcaption><span id="seekTarget"></span><span id="seekLocation"></span></figcaption>
+   </figure>
+  </div>
+  <div class="row resp transport">
+   <div class="inline">
+    <button id="play" class="primary" title="Space">Play</button>
+    <button id="previous" aria-label="Previous frame" title="Previous target (←)">‹</button>
+    <button id="next" aria-label="Next frame" title="Next target (→)">›</button>
+    <output id="frame"></output>
+    <select id="rate" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="1.5">1½×</option></select>
+    <button type="button" aria-label="Link to current frame" title="Link to this frame" id="frameLink" aria-expanded="false" aria-controls="permalink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m9 15 6-6M7 10l-2 2a5 5 0 0 0 7 7l2-2m-4-10 2-2a5 5 0 1 1 7 7l-2 2"/></svg></button>
+   </div>
+   <div class="inline"><button class="small" id="event">Jump to crossing</button><button class="small" id="wide" aria-pressed="false">Cinema</button><button class="small" id="expand">Full screen</button></div>
+  </div>
+  <div class="frameLinkBar" id="permalink" hidden>
+   <label for="frameAddress">Frame link</label>
+   <input readonly id="frameAddress">
+   <button class="small" id="copyFrame">Copy</button>
+   <button class="small" id="closeLink" aria-label="Close frame link">×</button>
+  </div>
+ </section>
+ <aside class="panel flow instruments">
+  <div class="row"><h2>Flight recorder</h2><span id="zone" class="flag"></span></div>
+  <p id="clock" class="mono"></p>
+  <table aria-label="Actual and estimated flight coordinates">
+   <thead><tr><th></th><th class="water">Actual</th><th class="amber">LST</th></tr></thead>
+   <tbody id="telemetry"></tbody>
+  </table>
+  <div>
+   <div class="label">Radial distance from the horizon · M</div>
+   <canvas class="chart" id="margin" aria-label="Actual and predicted radius relative to the outer horizon"></canvas>
+   <div class="legend"><button id="realCross" class="small water"></button><button id="estCross" class="small amber"></button></div>
+  </div>
+  <p id="timing"></p>
+ </aside>
+</div>
+<section id="archive" class="content" aria-labelledby="archiveTitle">
+ <div class="row resp galleryHead">
+  <div><div class="overline">Flight archive</div><h2 id="archiveTitle">Choose a trajectory</h2></div>
+  <div class="inline galleryActions"><p class="caption">Preview a simulation or compare it with the forecast.</p>
+   <a href="#shadow" class="textlink">Compare disk and sky ↓</a>
+   <button id="watchAll" class="primary" hidden><span aria-hidden="true">▷</span> Play all <span id="playLength"></span></button></div>
+ </div>
+ <div id="gallery" class="gallery"></div>
+</section>
+<dialog id="theater" aria-labelledby="theaterName">
+ <div class="row"><h2 id="theaterName"></h2><button id="dismiss" autofocus aria-label="Close film" class="small">Close &nbsp; ×</button></div>
+ <video id="reel" playsinline controls preload="none" aria-label="Full frame film"></video>
+ <div id="queue" class="row" hidden>
+   <button id="priorFilm" class="small" aria-label="Previous film">‹</button>
+   <div id="reelTrack" aria-label="Flight playlist" role="group"></div>
+   <button id="nextFilm" class="small" aria-label="Next film">›</button>
+ </div>
+ <div class="row resp reelFoot"><p id="theaterCaption" class="caption" aria-live="polite"></p><a id="standalone">Open video file</a></div>
+</dialog>
+<section id="command" class="panel flow contentRow" hidden>
+ <div class="row resp">
+  <div><div class="overline">Navigation experiment &nbsp; / &nbsp; Commanded longitude 0°</div><h2>What triggered the burn?</h2></div>
+  <button id="toBurn">Jump to ignition</button>
+ </div>
+ <div class="two">
+  <div class="flow">
+   <div class="legend"><span class="amber"><i class="swatch"></i>Next bearing</span><span class="water"><i class="swatch"></i>Realized bearing</span></div>
+   <canvas id="triggerPlot" class="chart" aria-label="Decisions up to the first requested burn"></canvas>
+   <input id="packet" class="full" type="range" aria-label="Select an instrument reading" min="0" value="0">
+   <p class="mono" id="callout"></p>
+  </div>
+  <div class="flow">
+   <div class="row resp">
+    <canvas id="pilotCam" width="64" height="32" aria-label="Original onboard exposure, black when unavailable" style="width:192px;max-width:100%;image-rendering:pixelated"></canvas>
+    <div class="flow"><span class="flag" id="packetTime"></span><p class="mono" id="packetState"></p></div>
+   </div>
+   <p id="commandRule"></p>
+   <p id="decision"></p>
+  </div>
+ </div>
+ <p>These recorded packets determined the maneuver. The controller also received angular increments and occasional tracker fixes. A black detector indicates a camera dropout. The film re-exposes the trajectory at a higher cadence, and its separate camera-only forecasts have no control authority.</p>
+</section>
+<section class="content" id="shadow" aria-labelledby="shadowTitle">
+ <div class="row resp galleryHead">
+  <div><div class="overline">Optics experiment &nbsp; / &nbsp; Eclipse + Flare</div>
+   <h2 id="shadowTitle">One flight, with and without the disk</h2></div>
+  <div class="inline">
+   <button id="voidOnly" class="small">Sky only</button>
+   <button id="halfGas" class="small" aria-pressed="true">Split</button>
+   <button id="gasOnly" class="small">With disk</button>
+  </div>
+ </div>
+ <div class="flightGrid">
+  <div id="shadowConsole">
+   <div class="lens" id="shadowLens">
+    <video id="paired" muted playsinline preload="none" aria-hidden="true"></video>
+    <canvas id="skyScreen" width="1280" height="640" aria-label="Left, a vacuum sky. Right, the same view with an emitting disk."></canvas>
+    <div id="shadowLine" aria-hidden="true"><i>‹ ›</i></div>
+    <input type="range" aria-label="Reveal the sky or accretion disk" min="0" max="1000" value="500" id="shade">
+    <span class="comparisonTag water" id="skyLabel">Eclipse · sky</span>
+    <span class="comparisonTag amber" id="diskLabel">Flare · disk</span>
+    <span id="skyLoad" role="status">Loading both views…</span>
+   </div>
+   <input type="range" class="full" id="skyTime" aria-label="Radial flight frame" min="0" value="0">
+   <div class="row resp transport">
+    <div class="inline">
+     <button class="primary" id="playShadow">Play both</button>
+     <button id="stepSkyBack" aria-label="Previous radial exposure">‹</button>
+     <button id="stepSkyNext" aria-label="Next radial exposure">›</button>
+     <output id="skyFrame" class="mono"></output>
+    </div>
+    <div class="inline">
+     <button id="outline" aria-pressed="false">Trace the circle</button>
+     <button id="crossShadow">At the horizon</button>
+     <button id="skyExpand" aria-label="Expand radial comparison">⛶</button>
+    </div>
+   </div>
+  </div>
+  <aside class="panel flow instruments">
+   <div class="row"><h2>Shadow geometry</h2><span id="skyZone" class="flag"></span></div>
+   <p>Drag across the image. The camera falls straight toward a nonrotating black hole. Gas between the probe and the shadow can hide part of the circle.</p>
+   <dl class="shadowNumbers">
+    <div><dt>Camera radius</dt><dd id="skyRadius"></dd></div>
+    <div><dt>Angular radius of shadow</dt><dd id="skyDegrees" class="water"></dd></div>
+    <div><dt>Shadow behind opaque gas</dt><dd id="skyCovered" class="amber"></dd></div>
+   </dl>
+   <div>
+    <div class="label">Angular radius · degrees</div>
+    <canvas class="chart" id="skyPlot" aria-label="Analytic shadow radius by frame with horizon crossing marked"></canvas>
+   </div>
+   <p id="crossAngle"></p>
+  </aside>
+ </div>
+ <details id="rayCheck">
+  <summary>How the circular boundary was checked</summary>
+  <p id="rayCount"></p>
+  <p>The camera points inward throughout this pair of simulations. The optional outline uses the critical light ray for radial free fall, including the effect of the moving observer. The line marks where the vacuum sky disappears. Its location is independent of the disk brightness and the video compression. Neither of these two films uses a neural forecast.</p>
+  <a class="textlink" href="data/geometry/shadow.csv" download>Measurements for every frame ↓</a>
+ </details>
+</section>
+<section class="panel flow contentRow">
+ <div class="row resp"><div><div class="overline">Forecast error</div><h2>One exposure ahead</h2></div>
+  <div class="legend">
+    <span class="amber"><i class="swatch"></i>Native forecast</span>
+    <span class="indigo"><i class="swatch"></i>Repeat the last exposure</span>
+  </div>
+ </div>
+ <div class="forecastRow">
+  <canvas class="chart" id="accuracy" aria-label="Mean absolute pixel error for each target exposure"></canvas>
+  <dl class="readouts">
+   <div><dt>At this target</dt><dd id="localError"></dd></div>
+   <div><dt>Flight mean</dt><dd id="mae" class="amber"></dd></div>
+   <div><dt>Repeat baseline</dt><dd id="hold" class="indigo"></dd></div>
+  </dl>
+ </div>
+ <p>The error chart compares the native RGB forecast and the last available exposure against the withheld simulator frame. It uses pixel values on a 0–1 scale before video compression. Select a point on either chart to inspect that exposure.</p>
+</section>
+<section class="panel flow contentRow" id="livePanel" hidden>
+ <div class="row resp">
+  <div><div class="overline">Criticality &nbsp; / &nbsp; Every eligible frame</div><h2>Did the operating point hold?</h2></div>
+  <div class="controls">
+   <label class="stack"><span>Measurement</span><select id="liveMetric"></select></label>
+   <label class="stack"><span>Units</span><select id="liveUnit"><option value="raw">Raw value</option><option value="scale">Pilot scales from reference</option></select></label>
+  </div>
+ </div>
+ <div class="liveOverview">
+   <div><b class="water" id="samePoint"></b><span>Stayed exactly at the reference</span></div>
+   <div><b class="amber" id="nearPoint"></b><span>Stayed within 10⁻⁵ pilot scales</span></div>
+   <div><b class="indigo" id="pairPoint"></b><span>Identical on both replays</span></div>
+ </div>
+ <div class="row resp">
+   <div class="legend"><span class="amber"><i class="swatch"></i>Deployed</span><span class="indigo" id="burnKey"><i class="swatch"></i>Post-burn replay</span><span class="water"><i class="swatch"></i>Fixed reference</span></div>
+   <button id="livePeak" class="small">Jump to largest departure</button>
+ </div>
+ <canvas id="livePlot" class="chart" aria-label="Post-burn reference and raw metric replays"></canvas>
+ <div class="liveOverview mono" id="liveReadings">
+   <div><span>Reference</span><b class="water" id="liveRef"></b></div>
+   <div><span>Post-burn replay</span><b class="indigo" id="liveBurn"></b></div>
+   <div><span>Deployed</span><b class="amber" id="liveNow"></b></div>
+   <div><span>Departure in scales</span><b id="liveDeviation"></b></div>
+ </div>
+ <p class="mono" id="liveHover"></p>
+ <p id="liveExplain"></p>
+ <div class="legend"><a id="liveCSV" download>All 50 measurements · CSV</a><a href="criticality.html">Compare burn-in methods</a></div>
+</section>
+<section class="content flow">
+ <div class="row resp"><h2>What reached the network</h2><span id="scale" class="flag"></span></div>
+ <div class="grid3 rawCameras">
+  <figure><figcaption>ViT input <span id="past" class="mono"></span></figcaption><canvas id="inputCam" width="64" height="32"></canvas></figure>
+  <figure><figcaption>Direct neural RGB <span id="nextCam" class="mono"></span></figcaption><canvas id="modelCam" width="64" height="32"></canvas></figure>
+  <figure><figcaption>Withheld exposure <span id="truthCam" class="mono"></span></figcaption><canvas id="futureCam" width="64" height="32"></canvas></figure>
+ </div>
+ <p class="caption">These are the actual 64 × 32 detector and output grids, quantized to eight bits for display. The native decoder also sees the two most recent full-resolution frames. Only the simulator panel displays the future exposure.</p>
+</section>
+<div class="two">
+ <section class="panel flow">
+  <h2>Reading the images</h2>
+  <p>The native decoder uses the liquid state and recent camera pixels to predict motion and color. When a curved shadow boundary is visible, a local motion constraint helps preserve its shape. <span id="alignment"></span> No future image enters the prediction.</p>
+  <p>The projected view is a new ray trace at the network’s estimated position, motion, orientation, clock and spin, using the same fixed disk and sky. Fine details in that view come from the renderer.</p>
+  <div class="legend"><a id="original">Source movie</a><a id="neural">Native forecast</a><a id="projected">Projected camera</a><a id="unconstrained">Unconstrained forecast</a><a id="review">Labeled comparison</a></div>
+ </section>
+ <section class="panel flow">
+  <h2>About this trajectory</h2>
+  <p id="story"></p><p>The event horizon is detected by radius and spin. Its crossing need not coincide with a visible boundary. The film samples the probe’s proper time unevenly. M is the black hole mass in geometric units.</p>
+  <div id="provenance" class="dim"></div>
+  <div class="legend"><a href="study.html">Explore ablations</a><a href="criticality.html">Inspect burn-in</a><a href="paper.html#patchLab">Follow a patch</a><a href="paper.html">Read the preprint</a><a href="proofs.html">Explore the proofs</a></div>
+ </section>
+</div></main><footer><span>Liquid State Transformer &nbsp; / &nbsp; Research preview</span><span>Star map by Ernie Wright &nbsp; / &nbsp; <a href="https://svs.gsfc.nasa.gov/4851/">NASA SVS</a></span></footer></div>
+<script src="chart.js"></script>
+<script src="data/films/index.js"></script>
+<script src="data/films/gallery.js"></script>
+<script src="film-audit.js"></script>
+<script src="gallery.js"></script>
+<script src="data/films/seek.js"></script><script src="timeline.js"></script>
+<script src="films.js"></script>
+<script src="data/geometry/shadow.js"></script>
+<script src="shadow.js"></script>
+</body></html>

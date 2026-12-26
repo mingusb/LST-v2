@@ -1,0 +1,49 @@
+#reserve[hidden]{display:none}
+.reserveHistory{display:grid;gap:10px}
+.reserveHistory .row{flex-wrap:wrap;gap:10px;font:12px var(--mono)}
+#reserveFrames{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+#reserveFrames button{font:12px var(--mono);border:1px solid var(--line);background:#0b111a;color:var(--sub);padding:3px 3px 6px;min-width:0;border-radius:6px}
+#reserveFrames button:hover,#reserveFrames button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#34291b}
+#reserveFrames canvas{width:100%;aspect-ratio:2;height:auto;display:block;border-radius:3px;margin-bottom:4px}
+#reserveRadius,#reserveExposure{font-size:13px}
+@media(max-width:730px){#reserveFrames{grid-template-columns:repeat(5,minmax(0,1fr))}}
+#reserve{scroll-margin:15px;background:linear-gradient(125deg,#121b25,#0d161c)}
+#reserve p{max-width:105ch}
+#reserve summary{cursor:pointer;color:var(--gold)}
+#reserve details p{margin-top:12px}
+#reserveLock{overflow-wrap:anywhere;font:12px var(--mono)}
+#reserveTable button{padding:5px 9px}
+#reserveTable tr.chosen{color:var(--gold);background:#2c2925}
+#reserveTable td{white-space:nowrap}
+.reserveBox{border-radius:12px;border:1px solid #293342;background:#080e16;padding:18px;display:grid;grid-template-columns:minmax(220px,1fr) 3fr;gap:clamp(20px,3vw,52px);align-items:center}
+.reservePicture{max-width:380px;width:100%;justify-self:center}
+.reservePicture canvas{display:block;width:100%;aspect-ratio:2/1;height:auto;border-radius:6px}
+.reservePicture div{font:12px/1.6 var(--mono);color:var(--sub);margin-top:8px;gap:4px;flex-wrap:wrap}
+.reserveControls{display:grid;gap:11px}
+.reserveControls p{font-size:13px}
+.reserveControls h3{margin:0;font-size:18px}
+.reserveControls .row{flex-wrap:wrap;gap:8px}
+.reserveRange{display:flex;align-items:center;gap:16px;font:13px var(--mono)}
+.reserveRange input{flex:1;min-width:50px;margin:0;cursor:pointer}
+.reserveRange span{width:90px}
+#reserveStrip{display:grid;grid-template-columns:repeat(40,minmax(0,1fr));gap:3px}
+#reserveStrip i{display:block;height:16px;border-radius:2px;background:var(--cyan);opacity:.58}
+#reserveStrip i.low{background:var(--bad)}
+#reserveStrip i.focus{opacity:1;outline:1px solid white;outline-offset:1px}
+@media(max-width:950px){
+ .reserveBox{grid-template-columns:1fr;gap:14px}
+ #reserveTable,#reserveTable tbody{display:block;width:100%}
+ #reserveTable thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ #reserveTable tr{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;padding:13px 10px;border-top:1px solid var(--line)}
+ #reserveTable td{display:block;padding:0;border:0;text-align:left;white-space:normal}
+ #reserveTable td:before{content:attr(data-label);display:block;color:var(--sub);font:12px "Segoe UI",sans-serif;margin-bottom:3px}
+}
+@media(max-width:640px){
+ #reserveTable tr{grid-template-columns:1fr 1fr}
+ #reserveTable td{font-size:12px}
+ #reserveTable button{font-size:12px;padding:3px 6px}
+ .reserveBox{padding:12px}
+ .reserveRange{gap:3px}
+ #reserveStrip{gap:2px}
+ .reserveControls h3{font-size:16px}
+}

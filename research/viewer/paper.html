@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><title>The Liquid State Transformer · LST Flight Lab</title>
+<meta name="description" content="Read the Liquid State Transformer preprint on recurrent memory, calibration and feedback control.">
+<link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="paper.css"><link rel="stylesheet" href="vision.css">
+</head><body id="top"><div class="shell">
+<header><a class="brand" href="index.html" aria-label="Liquid State Transformer"><svg viewBox="0 0 38 32" aria-hidden="true"><circle cx="19" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="19" cy="16" rx="18" ry="4.5" fill="none" stroke="currentColor" stroke-width="1.45" transform="rotate(-23 19 16)"/><circle cx="27" cy="8" r="2" fill="#ffd291"/></svg>LST <span>Flight Lab</span></a><nav><a href="index.html">Films</a><a href="study.html">Ablations</a><a href="criticality.html">Criticality</a><a href="controllers.html">Control</a><a href="lorenz.html">Lorenz-96</a><a aria-current="page" href="paper.html">Paper</a></nav><a class="projectSource" href="https://github.com/mingusb/LST-v2">GitHub ↗</a></header>
+<div class="readingProgress" aria-hidden="true"><div id="reading"></div></div>
+<main>
+<div class="paperCover">
+ <div class="paperHeading">
+  <div class="overline">Preprint &nbsp; / &nbsp; 26 December 2026</div>
+  <h1>The Liquid State Transformer</h1>
+  <div class="coverActions"><a class="primary" id="paperPdf" href="../output/pdf/Liquid_State_Transformer.pdf">Preprint PDF ↗</a>
+    <a class="textlink" href="proofs.html">Proofs and assumptions →</a>
+    <a class="textlink" href="#abstract">Read online ↓</a></div>
+  <p class="dim"><a href="https://github.com/mingusb/LST-v2">GitHub repository ↗</a> &nbsp;·&nbsp; <a href="https://mingusb.github.io/LST-v2/">Interactive Flight Lab ↗</a></p>
+ </div>
+ <a class="paperStill" href="#patchLab" aria-label="Inspect patch activations and attention heads">
+  <img class="modelDiagram" src="data/geometry/lst_vision.svg" alt="An image divided into 32 patches, six transformer blocks and three spatial attention maps">
+  <span><b>Inside the vision transformer</b><span>Follow one patch →</span></span>
+ </a>
+</div>
+<div class="paperLayout">
+<aside><nav class="contents" aria-label="Contents">
+<div class="overline">In this paper</div>
+<a href="#abstract"><span></span>Abstract</a>
+<a href="#introduction"><span>1</span>Introduction</a>
+<a href="#theory"><span>2</span>Extrageneralization</a>
+<a href="#architecture"><span>3</span>Architecture</a>
+<a href="#calibration"><span>4</span>Burn-in</a>
+<a href="#results"><span>5</span>Results</a>
+<a href="#discussion"><span>6</span>Discussion</a>
+<a href="#availability"><span>7</span>Supplement</a>
+<a href="#references"><span></span>References</a></nav></aside><article class="paperBody">
+<section class="paperSection" id="abstract">
+<h2>Abstract</h2>
+<p>The Liquid State Transformer (LST) recirculates its outputs on a tapped delay line. We use 50 measures of criticality to burn in the LST and keep it near the edge of chaos during inference. How long can the LST remember a bit? We represent the bit by +1 or −1. Starting with four copies, we repeatedly take a weighted sum of the last four outputs. If the weights are nonnegative and add up to one, we get the original value back at every step. If the sum is smaller, the signal fades. If it is larger, the signal grows in magnitude without bound. In a 96-channel LST, two readouts trained on the same examples learn to answer different questions. We obtain this extrageneralization while holding all 50 measures constant. We also train an LST to estimate a simulated probe’s direction from images and instrument readings. On 64 pairs of trajectories with identical recent observations, mean angular error falls from 90° without feedback to 19.81° with feedback. With a controller, three independently trained LSTs maintain the same 38 measures at their burn-in values within tolerance on 96 new trajectories.</p>
+</section>
+<section class="paperSection" id="introduction">
+<div class="overline">1   Introduction</div><h2>Introduction</h2>
+<p>Suppose we train two neural networks on exactly the same examples, including the answers. We want one network to report the first bit in a sequence and the other to report the last. How do we tell them which is which?</p>
+<p>We train on 00 and 11. The answers are 0 and 1 for both networks. We test on 01 and 10. The answers now differ on every example.</p>
+<p>Use one recurrent network with two readouts. Connect the first readout to a unit which remembers the first bit and the second to a unit which responds to the most recent bit. Each readout has seen both possible values of its input. Hence any two deterministic readouts that fit the training set answer both questions correctly on the test set.</p>
+<p>Maass, Natschläger and Markram [<a class="cite" href="#ref-1">1</a>] trained six readouts of a liquid state machine to perform six computations simultaneously. They used the term extrageneralization for the additional generalization due to the inherent bias of the circuit. In our example we can identify the source of this bias exactly. The wiring determines which function each readout learns.</p>
+<p>How do we get a unit to remember the first bit indefinitely while the rest of the network continues to compute? Legenstein and Maass [<a class="cite" href="#ref-2">2</a>] studied the ability of neural circuits to distinguish inputs and generalize near the edge of chaos. We use this idea to design a Transformer [<a class="cite" href="#ref-3">3</a>] with recirculation [<a class="cite" href="#ref-4">4</a>] and criticality objectives [<a class="cite" href="#ref-5">5</a>].</p>
+</section>
+<section class="paperSection" id="theory">
+<div class="overline">2   Extrageneralization</div><h2>Extrageneralization and memory</h2>
+<h3>Remembering one bit</h3>
+<p>Let −1 represent a 0 and +1 represent a 1. Write four copies of the first bit onto a delay line. At each step we multiply the four stored values by their respective weights, add the products, and replace the oldest value with the result. We denote the newest value by mₜ.</p>
+<div class="formula">mₜ₊₁ = w₀mₜ + w₁mₜ₋₁ + w₂mₜ₋₂ + w₃mₜ₋₃</div>
+<p>For example, start with four copies of +1. Give each a weight of 1/4. We get +1 back, and can repeat the operation indefinitely. With weights of 1/8 we get 1/2 on the first update. With weights of 1/2 we get 2.</p>
+<p>Why worry if the signal fades as long as it has the right sign? We want to read the bit after a million steps with the same precision we used after one.</p>
+<p><strong>Proposition 1.</strong> Let the four weights be nonnegative rational numbers. If their sum is one, the memory retains its initial value. A smaller sum causes the signal to approach zero. A larger sum causes its magnitude to grow without bound.</p>
+<p><strong>Proof.</strong> Let s be the sum of the weights. If s is less than one, after four steps we have replaced every value on the delay line. The largest absolute value is now at most s times the previous maximum. Repeating this argument shows that the signal approaches zero. Eventually even an arbitrarily small error can reverse its sign.</p>
+<p>If s exceeds one, the smallest absolute value increases at least s-fold every four steps since all four signs agree. If s equals one, averaging four copies of either value returns that value. A reading error smaller than one in magnitude can never reverse the sign.</p>
+<p>At s = 1, add the same amount to each of the four values. Every subsequent output changes by exactly that amount. With unequal changes, the error can never exceed the largest initial change in magnitude. The Lean 4 supplement verifies this boundary between contraction and expansion.</p>
+<h3>Keeping 50 measurements constant</h3>
+<p>We arrange 96 channels in 32 triples. Their overall mean stores the first bit. To write the current bit we add a pulse to the second channel of a triple and subtract it from the third. At each step we move to the next triple.</p>
+<div class="formula">hₜ,ⱼ = mₜ(1, 1, 1) + (Aⱼ, Bⱼ, Bⱼ) + 1{j=0} a qₜ(0, 1, −1)</div>
+<p>Here j is the offset from the active triple and A and B are fixed patterns of mean zero. Subtracting the sum of the third channels from the sum of the second gives 2a qₜ, twice the signed pulse. We use a = 172/256 and start the mean at ±307/256. The weights, from newest to oldest, are 7/64, 19/64, 19/64 and 19/64. Since 7 + 19 + 19 + 19 = 64, the mean stays fixed.</p>
+<p>With a change in the output weights we can use the same circuit to keep track of a direction. Each input tells us whether to make a half turn. We read the previous direction, reverse it if instructed to do so and write it back. Changing the first instruction reverses every subsequent answer, however many identical instructions follow it. No fixed number of recent instructions suffices.</p>
+<p>In eight consecutive states the eight pulses occur in different triples. Changing any one sign simply interchanges two columns of the entire eight-state matrix. We also order the channels so that advancing the pattern and reversing a pulse permute the spatial Fourier powers. Consequently the spectral entropy is unchanged. The supplement gives the channel ordering, the three attention heads, the readouts and the linear maps.</p>
+<p>We chose the patterns and weights using the calibration ranges described in section 4. The 16,384 possible windows comprise 32 positions, 256 strings of eight bits and two signs of the initial cue. Evaluating the 50 measures in double precision for these windows and checking both possible next signs, we obtain all 50 within their respective ranges. The largest departure from a single reference is less than 1e-9 calibration units. The activity of the network changes at every step.</p>
+<a class="textlink articleLink" href="proofs.html#clocked">Explore the 96-channel construction →</a>
+</section>
+<section class="paperSection" id="architecture">
+<div class="overline">3   Architecture</div><h2>The recurrent state of the Liquid State Transformer</h2>
+<p>We specified the weights of the LST in section 2. We now learn them by training an LST on movies. Figures 1 and 2 show the activity of the trained network in response to a single frame.</p>
+<h3>The vision transformer</h3>
+<p>We divide a 64 × 32 RGB image into 32 nonoverlapping 8 × 8 patches. Our vision transformer (ViT) [<a class="cite" href="#ref-6">6</a>] has six blocks of width 48. We use independent weights in successive blocks. For recent comparisons of ViT architectures and weight sharing see [<a class="cite" href="#ref-7">7</a>, <a class="cite" href="#ref-8">8</a>].</p>
+<p>Each patch contributes three 48-element vectors. We compute the first by subtracting 0.15 from each color value, multiplying by four and projecting the 192 values linearly with a bias. The second is a learned position vector. To compute the third we average each color in each quadrant of the patch. From the 12 averages we obtain 24 second-order products and 16 sine and cosine pairs. We project the resulting 56 features onto 48 units and add the three vectors.</p>
+<figure><img class="articleFigure" src="data/geometry/lst_vision.svg" alt="One measured image patch, the three contributions to its embedding, all six layers of patch and register activity, and the three attention maps for that patch."><figcaption>Figure 1. Activity of the ViT. (a) We select the patch with the largest variance in intensity in frame 32. (b) Each of the 36 rows corresponds to a patch or a register, and each column to one of 48 units. (c) The three heads attend to different parts of the image for exactly the same query patch. The four squares below each image give the weights on the registers. We plot the square root of each attention weight.</figcaption></figure>
+<div id="patchLab" role="region" aria-label="Interactive vision transformer" hidden>
+  <div class="vlHead"><div><div class="overline">Interactive figure · First light</div><h3>Follow one patch through the ViT</h3></div><button id="patchReset" type="button">Reset</button></div>
+  <div class="vlNote">Choose a patch in the exposure. Each attention head combines values from 32 patches and four learned registers.</div>
+  <div class="vlSensor">
+    <div><div class="vlTitle"><strong>Camera input</strong><span>t = 32</span></div>
+      <div class="vlGrid"><canvas id="rawGrid" width="64" height="32" aria-hidden="true"></canvas><div id="vlPatches" role="group" aria-label="Patch to follow. Use the arrow keys to move."></div></div>
+    </div>
+    <div><div class="vlTitle"><strong id="patchId">Patch</strong></div><canvas id="patchZoom" width="8" height="8" aria-label="Selected eight by eight patch"></canvas></div>
+    <div><div class="vlTitle"><strong>Forecast</strong><span>t = 33</span></div><canvas id="rawPrediction" width="64" height="32" aria-label="The actual 64 by 32 next-image prediction"></canvas></div>
+  </div>
+  <div class="vlFoot"><span>Native resolution · 64 × 32 pixels</span>
+    <a href="index.html?flight=hero&amp;frame=33&amp;view=wipe&amp;a=input&amp;b=native&amp;split=500#console">Compare in the film viewer ↗</a></div>
+  <div class="vlConfig"><span>Vision block</span><div id="vlBlocks" role="group" aria-label="Spatial transformer block"></div></div>
+  <div class="vlHeads" id="vlHeads"></div>
+  <div class="vlFoot"><span id="vlKey"><i></i> Attention weight</span><span>Bottom row · 4 registers</span></div>
+  <div id="vlRead" aria-live="polite"></div>
+  <div class="vlDivider"></div>
+  <label class="vlCoord">Patch channel <output id="vlCh" for="vlChannel">1</output>
+    <input id="vlChannel" type="range" min="1" max="48" value="1" step="1">
+  </label>
+  <div id="vlStripe"></div>
+  <div class="vlFoot"><span><i class="vlSigned"></i> −&thinsp; Activation &thinsp;+</span><span>One scale across these rows</span></div>
+  <div class="vlNote" id="vlSum"></div>
+  <div class="vlDivider"></div>
+  <div class="vlTitle"><strong>After block 6</strong><span>8 features per patch</span></div>
+  <div class="vlFeatures" id="vlReduced"></div>
+  <details id="vlDelay"><summary>How the 96-channel state changes</summary>
+    <div class="vlNote">After block 6, each patch supplies eight numbers. The model projects all 256 numbers to 96 channels and adds the sensor encoding. The gate combines this observation with the preceding top-layer output.</div>
+    <label class="vlCoord">State channel <output id="vlSelect" for="vlState">96</output>
+      <input id="vlState" type="range" min="1" max="96" value="96" step="1">
+    </label>
+    <div id="vlTemporal"></div>
+    <div class="vlNote" id="vlExplain"></div>
+    <div class="vlDivider"></div>
+    <div class="vlTitle"><strong>Temporal attention</strong><span>Share of each head’s weight</span></div>
+    <div class="vlTime" id="vlTime"></div>
+  </details>
+  <div class="vlNote vlSource">Changing a patch selects a different saved query from the same exposure. The forecast and the temporal state use all 32 patches. The values come from a trace of the trained checkpoint, checked against the original film output.</div>
+  <div class="vlFoot"><span>Full model · Seed 101 · Stored activations</span><a href="data/geometry/lst_trace.js" download>Download values ↓</a></div>
+</div>
+<p>We append four learned register vectors to the 32 patches. Each of three attention heads computes a normalized 16-element query and key per token and applies a two-dimensional rotary position encoding [<a class="cite" href="#ref-9">9</a>]. For query i the contribution of value j is proportional to the exponential of the inner product of the query and key divided by four.</p>
+<div class="formula">aᵢⱼ = exp(qᵢ · kⱼ / 4) / Σₗ exp(qᵢ · kₗ / 4)     uᵢ = Σⱼ aᵢⱼ vⱼ</div>
+<p>In figure 1(c) the three heads assign 19.2%, 2.1% and 42.4% of the attention of the selected patch to the four registers. Each block projects the concatenated head outputs back onto 48 units and applies a 48 × 192 × 48 feedforward network with a Gaussian error linear unit. Each residual update has a learned gain per channel.</p>
+<p>We discard the registers after the sixth block and project each normalized patch onto eight units. Thus we have 32 × 8 = 256 outputs, which we map to a 96-element vector. We combine it with the encoded instrument readings and a flag indicating whether an image was available. The normalized result is bₜ. A learned vector substitutes for the image representation when the camera is off.</p>
+<h3>Recirculating the outputs</h3>
+<p>The delay line contains outputs of the top temporal layer. At time t the first tap supplies hₜ₋₁. We normalize this vector to the length of bₜ, gate the two vectors independently and normalize their sum. The first observation passes through unchanged.</p>
+<div class="formula">N(v, b) = ‖b‖ v / (‖v‖ + ε)
+wₜ = βₜ ⊙ bₜ + αₜ ⊙ N(hₜ₋₁, bₜ)
+zₜ = N(wₜ, bₜ)</div>
+<p>We use ε = 1e-5. The gates αₜ and βₜ operate componentwise and have upper bounds of 0.35 and 1, respectively. Let C denote the cached keys and values. The two temporal layers F produce the output which goes back onto the delay line. A separate readout R predicts the next observation.</p>
+<div class="formula">(hₜ, Cₜ) = F(zₜ, Cₜ₋₁)       ŷₜ₊₁ = R(hₜ, xₜ)</div>
+<figure><img class="articleFigure" src="data/geometry/lst_state.svg" alt="Activity at the 96 channels of the encoder, gate and temporal layers, with the attention paid to four positions and the prediction of the following image."><figcaption>Figure 2. One update of the LST. (a) Each column gives the eight outputs of a patch in figure 1. (b) The gate receives the output at time 31. The outlined channel receives the largest absolute contribution from this output. The bottom row goes onto the delay line at time 32. (c) Each row gives one head’s attention to the four indicated positions. The image prediction is for time 33.</figcaption></figure>
+<p>Each temporal layer has 96 units and four heads, with rotary position encoding [<a class="cite" href="#ref-9">9</a>] and normalization around the sublayers [<a class="cite" href="#ref-10">10</a>]. Each head can attend to four positions, including the current one. Thus the second layer at t can use first-layer outputs as far back as t − 3, and each of these can depend on three still earlier inputs. Without the delay line, at most seven observations can affect the answer. With the delay line, the output at t − 6 can itself depend on the output at t − 7.</p>
+<p>The image readout predicts a displacement field and resamples the current image. It learns how much of this estimate to combine with a direct RGB prediction from the recurrent state. When there is no image we use the direct prediction.</p>
+<h3>Learning</h3>
+<p>Once the next observation is available during training, we project the prediction error back onto the top layer, rescale the corrected activity and recompute the gate. Following generalized recirculation [<a class="cite" href="#ref-11">11</a>], we train the two activations to approximate their corrected values, holding the latter fixed when differentiating. We also penalize the cosine distance between the error projection and the transpose of the output weights. At inference there is one forward update per observation in this model.</p>
+<h3>Equivalence of the recurrences</h3>
+<p>Consider a three-layer network G with a linear decoder D. We can substitute the previous decoded state directly into the equation for the hidden layer.</p>
+<div class="formula">G(x,s) = D σ(Wₓ x + Wₛ s + b)
+Wₕₕ = Wₛ D      hₜ = σ(Wₓ xₜ + Wₕₕ hₜ₋₁ + b)      sₜ = D hₜ</div>
+<p>The product of Wₛ and D is a square matrix connecting the hidden layer to itself. Substitution gives exactly the same sequence for every input sequence, provided the initial states agree. In particular, 264 rectified linear units suffice to implement the circuit in section 2. The network locates the active triple from the peak in A. It requires no clock input.</p>
+<p>For a continuous Transformer update on a compact domain we can instead use a sufficiently wide sigmoidal network [<a class="cite" href="#ref-12">12</a>]. Given an error tolerance and a finite sequence length, uniform continuity lets us choose the one-step accuracy required to meet that tolerance throughout the sequence, provided the states stay in the domain with room for the approximation error.</p>
+<p>The Lean supplement gives the corresponding identities for a residual return [<a class="cite" href="#ref-4">4</a>], a reciprocal connection [<a class="cite" href="#ref-11">11</a>], a tapped delay line and the graph unrolled for backpropagation through time [<a class="cite" href="#ref-13">13</a>]. The identities apply when the connections implement the same update. For Leabra [<a class="cite" href="#ref-14">14</a>] we derive a local quadratic whose gradient gives the weight change when the two phases are held fixed. The supplement also constructs a delay line in a sparse echo state network [<a class="cite" href="#ref-15">15</a>] and gives conditions for a liquid state machine to compute the same function.</p>
+<a class="textlink articleLink" href="#patchLab">Follow one patch through the ViT →</a>
+</section>
+<section class="paperSection" id="calibration">
+<div class="overline">4   Burn-in</div><h2>Burn-in and maintenance of criticality</h2>
+<p>In section 2 we knew which linear combination of the 96 outputs to maintain. In a trained network we generally do not know this in advance. We use 50 measures of criticality as objectives for keeping the LST near the edge of chaos. They include singular values of local derivatives, the distribution of attention, statistics of the activity across units and changes in the activity over eight consecutive steps.</p>
+<p>For each measure j we take the fifth and 95th percentiles obtained with a pilot network. The unit of measurement sⱼ is half the distance between them, with a lower bound of one tenth of the original design scale. During burn-in we penalize excursions outside these limits and apply a smaller penalty for distance from an observed reference. We remove conflicting gradient components by projection [<a class="cite" href="#ref-16">16</a>].</p>
+<p>We measure the resulting LST on 384 eight-state windows. We select the observed vector b* nearest the vector of componentwise medians in weighted, scaled absolute distance. Selecting an actual observation gives us 50 values which the network has attained simultaneously. Can it attain them a second time?</p>
+<div class="formula">Dⱼ = max over sequences i and times t of |mᵢₜⱼ − b*ⱼ| / sⱼ</div>
+<p>Here mᵢₜⱼ is measurement j at step t of sequence i. We count j as maintained if Dⱼ ≤ 1e-5. A single excursion in any sequence eliminates that measure from the count. We score quantities which require an outcome only after the outcome is available.</p>
+<h3>Controlling the input to a frozen LST</h3>
+<p>We trained a second LST in which each temporal layer is linear in its current input and nonlinear in the contents of its cache. Each head queries the cache using the last stored value and attends to three previous values and a zero vector. We append the new key and value after computing the output. The immediate effect of the returned output can now be calculated explicitly.</p>
+<div class="formula">zₜ = β(bₜ) ⊙ bₜ + α W hₜ₋₁ + uₜ
+hₜ = A₂ A₁ zₜ + r(Cₜ₋₁)       ∂hₜ / ∂hₜ₋₁ = α A₂ A₁ W</div>
+<p>Here W is the return matrix, α a learned scalar, A₁ and A₂ the two layer matrices, r the contribution of the caches and uₜ an additive correction. Freezing the weights fixes the indicated partial derivative. A change in the contents of either cache can affect later outputs.</p>
+<p>We allow two adjustments, one to the encoded observation and one to the mixed input. We solve jointly for seven quantities available before the next observation arrives. These are variance, kurtosis, spatial spectral entropy, relative layer and gate changes, and the alignments of the drive with the current and previous outputs. We include a penalty for moving the predicted pose. For the combined residual f and the two adjustments collected in u, a damped least squares step is</p>
+<div class="formula">δu = −Aᵀ (A Aᵀ + λ I)⁻¹ f(u)       A = ∂f / ∂u</div>
+<p>We evaluate candidate adjustments from the same incoming state in double precision. We then execute the selected command in single precision. Only this computation updates the delay line and caches. The readout uses the normalized output and its differences from the normalized outputs one and three steps earlier.</p>
+<a class="textlink articleLink" href="criticality.html">Examine the 50 measures →</a>
+</section>
+<section class="paperSection" id="results">
+<span id="experiments"></span>
+<div class="overline">5   Results</div><h2>Results</h2>
+<h3>Memory for direction</h3>
+<p>We simulated a probe orbiting a rotating black hole [<a class="cite" href="#ref-17">17</a>, <a class="cite" href="#ref-18">18</a>] and imaged a luminous disk against a fixed star field [<a class="cite" href="#ref-19">19</a>]. The LST predicts the next image and the azimuth of the probe. One instrument measures the change in azimuth. We add a fixed bias per trajectory and independent noise per measurement, with standard deviations of 0.025 and 0.018 radians, respectively. A star tracker supplies an absolute direction initially and again after each revolution.</p>
+<p>We partitioned whole trajectories before drawing clips. We trained the 1,600,965 parameters of the LST in section 3 on a GPU with seeds 101, 202 and 303. We used AdamW, a maximum learning rate of 0.0009 and batches of 16 sequences of length 20. We performed 120 burn-in updates, 3,200 updates with observed inputs and 440 updates in which the last four inputs were predictions. We applied the criticality penalty every 64 updates during task training.</p>
+<p>We can measure the contribution of the delay line exactly in one respect. Rotate the initial position and momentum of a probe by 180° and supply both probes with the same measured changes in azimuth. Show the LST the first eight images from each probe and then turn off the cameras. We constructed 64 such pairs and verified that the last eight input vectors agreed within each pair immediately before the tracker supplied a new direction and again nine steps after it did so.</p>
+<p>Any function of these eight vectors gives the same answer θ for both probes. For true azimuths φ and φ + π and shorter angular distance d,</p>
+<div class="formula">d(θ, φ) + d(θ, φ + π) = π</div>
+<p>Hence the mean error for each pair is exactly 90°, regardless of the number of parameters in the function or the amount of training data.</p>
+<figure><img class="articleFigure" src="data/geometry/lst_memory.svg" alt="The model with no feedback reaches 90 degrees of error on the two matched observations. Its error drops sharply when the tracker supplies an absolute direction. The LST retains information about the direction after it leaves the attention window."><figcaption>Figure 3. Mean absolute error in azimuth for 64 pairs of trajectories and three independent fits. At step zero both networks receive a new absolute direction from the star tracker. Nine steps later the measurement is outside the attention window of both networks.</figcaption></figure>
+<p>Immediately before the new reading the LST obtains 19.81° and the retrained Transformer without the return obtains 90.00° (figure 3). The latter actually does better when the tracker supplies the direction, 5.92° versus 14.93°. Nine steps later its error is again 90.00°. The LST obtains 21.02°.</p>
+<p>Removing the return also removes the training correction. Retaining the return and omitting only the correction gives 17.96° before the reading and 20.72° nine steps later. The LST retains the earlier direction even when we omit the training correction.</p>
+<p>We also retrained the LST with the delay line and task training intact, omitting burn-in and the periodic criticality penalty. The reduction in error with the criticality objectives was 0.62° (95% interval -0.48° to 1.65°) before the reading. Nine steps later the reduction was 1.63° (95% interval 0.28° to 2.93°). We averaged the differences over fits and resampled the 64 pairs 4,000 times. The intervals give the 2.5th and 97.5th percentiles for this exploratory comparison.</p>
+<h3>Maintenance during inference</h3>
+<p>For the LST in section 4 we performed 960 additional training updates. Every eighth update included gradients from all 50 measures on a separate example. We also penalized deviations in 20 measures on every eight-state window. We froze the encoder, recurrent network and image predictor and fitted the tapped readout separately with and without input control. We selected the controller on development sequences from the first fit. The archived controller evaluations used one CPU thread.</p>
+<p>We scored 6,960 predictions per fit on sequences with and without instrument readings, predicted inputs, rapid motion and changes in sampling rate. With fixed weights alone the LST maintained 29 measures. With input control it maintained 38, 30 and 30 for the three fits. On the 32 camera-only sequences mean angular error increased from 9.56° to 11.54°.</p>
+<p>We allowed a second attempt whenever the largest scaled residual exceeded 4e-6, increasing the permitted correction by a factor of 1.5. We fixed this rule and generated 96 additional camera-only trajectories. Only 7 of 11,520 forecasts required a second attempt. For seed 202, retrying a single correction increased the number of measures maintained from 30 to 38. All three fits maintained the same 38 measures (table 1).</p>
+<figure class="paperTable"><div class="scroll" tabindex="0" role="region" aria-label="Table 1"><table><thead><tr>
+<th scope="col">Seed</th>
+<th scope="col">Retries</th>
+<th scope="col">Before</th>
+<th scope="col">After</th>
+<th scope="col">Error before</th>
+<th scope="col">Error after</th>
+</tr></thead><tbody>
+<tr><th scope="row">101</th>
+<td>0</td>
+<td>38</td>
+<td>38</td>
+<td>11.2442°</td>
+<td>11.2442°</td>
+</tr>
+<tr><th scope="row">202</th>
+<td>1</td>
+<td>30</td>
+<td>38</td>
+<td>11.1104°</td>
+<td>11.1296°</td>
+</tr>
+<tr><th scope="row">303</th>
+<td>6</td>
+<td>30</td>
+<td>38</td>
+<td>13.0642°</td>
+<td>13.0641°</td>
+</tr>
+</tbody></table></div><figcaption>Table 1. For each fit we repeat the same 3,840 forecasts, allowing the controller to retry a correction. Columns 3 and 4 give the number of measures maintained out of 50. The last two columns give mean absolute error in azimuth.</figcaption></figure>
+<p>Would a different burn-in value help? For a measure ranging from L to H, the best possible constant is (L + H)/2 and its largest error is (H − L)/2. Even choosing a separate constant for each measure and fit after seeing all the forecasts recovers none of the remaining 12 measures.</p>
+<p>We also compared two readouts of the same controlled LST. We required errors below 90° on both members of a pair at both matched times in all three fits. The post-burn readout succeeded on 29 of 64 pairs and the trained readout on 48. All 768,000 measurements of criticality were identical.</p>
+<a class="textlink articleLink" href="study.html">Inspect the matched trajectories →</a>
+</section>
+<section class="paperSection" id="discussion">
+<div class="overline">6   Discussion</div><h2>Discussion</h2>
+<p>The two-bit example gives us a way of specifying what a recurrent network should generalize. The two readouts have identical training sets. Yet we can predict their answers to every remaining question from the way we connect them.</p>
+<p>There are many ways of remembering a bit. In the 96-channel LST we can report the last instruction or the cumulative effect of every instruction since the first one. Changing the connections changes the computation. All 50 measures remain the same.</p>
+<p>We can also ask which values to use for burn-in. Suppose we measure the distance the state moves at each step and the angle through which it turns. We have already specified how much its velocity changes. We used seven related measures of motion and activity to work out how many of their burn-in values we would have to change. For each of the three fits, we can keep five and choose the other two within the pilot ranges. The supplement shows how to construct arbitrarily long sequences of states satisfying all seven and why changing one value cannot suffice.</p>
+<p>Which combinations of units remember the direction of the probe? To answer this question we would perturb a pair of states which give different bearings and follow the difference through the delay line, the attention caches and the controller. In section 2 we know exactly which combination to follow. Finding it in the trained LST would let us measure how close the memory used by the readout is to the edge of chaos.</p>
+</section>
+<section class="paperSection" id="availability">
+<div class="overline">7   Supplement</div><h2>Data and code availability</h2>
+<p>The LST Flight Lab includes the movies, measured activations, ablations and results for each fit. The repository includes the PyTorch implementation, simulation, evaluations, Lean 4 proofs and weights for the 96-channel example.</p>
+<h3>Acknowledgments</h3>
+<p>Development began with Google Antigravity. OpenAI Codex assisted with the implementation, simulations, formal proofs, analysis, reference preparation and writing. This preprint is a proofreading copy.</p>
+<div class="referencesActions proofLinks"><a href="proofs.html#clocked">Explore the 96 channels →</a><a href="proofs.html">Read the proofs →</a><a href="controllers.html#zones">Check all 50 metrics →</a></div>
+<a class="textlink articleLink" href="proofs.html">Inspect the analyses and Lean proofs →</a>
+</section>
+<section class="paperSection" id="references">
+<div class="overline">Source record</div><h2>References</h2>
+<p>The working list was assembled with AI assistance for proofreading. The numbered entries link to source records. The verification notes describe the claim checked and the limitations of each source.</p>
+<div class="referencesActions">
+<a download href="../docs/references.md">List ↓</a>
+<a download href="../docs/references.bib">BibTeX ↓</a>
+<a download href="../docs/source-checks.md">Source checks ↓</a></div>
+<ol class="sources">
+<li id="ref-1"><span>[1]</span><div>Maass W, Natschläger T and Markram H 2002 Real-Time Computing Without Stable States: A New Framework for Neural Computation Based on Perturbations <i>Neural Comput.</i> <b>14</b> (11) 2531–2560 (<a href="https://doi.org/10.1162/089976602760407955">doi:10.1162/089976602760407955</a>)</div></li>
+<li id="ref-2"><span>[2]</span><div>Legenstein R and Maass W 2007 Edge of chaos and prediction of computational performance for neural circuit models <i>Neural Netw.</i> <b>20</b> 323–334 (<a href="https://doi.org/10.1016/j.neunet.2007.04.017">doi:10.1016/j.neunet.2007.04.017</a>)</div></li>
+<li id="ref-3"><span>[3]</span><div>Vaswani A, Shazeer N, Parmar N, Uszkoreit J, Jones L, Gomez A N, Kaiser Ł and Polosukhin I 2017 Attention is All you Need <i>Adv. Neural Inf. Process. Syst.</i> <b>30</b> · <a href="https://proceedings.neurips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html">source</a></div></li>
+<li id="ref-4"><span>[4]</span><div>Mozer M C, Siddiqui S A, Sawyer D, Sanyal S and Liu R 2026 Recirculation <a href="https://arxiv.org/abs/2608.17981v3">arXiv:2608.17981v3</a></div></li>
+<li id="ref-5"><span>[5]</span><div>Mingus B n.d. Liquid Criticality: Preventing the Autoregressive Collapse of Transformers in Continuous Chaotic Systems <i>Cognatory, LLC, research manuscript</i> · <a href="https://brianmingus.com/papers/liquid-criticality.pdf">source</a></div></li>
+<li id="ref-6"><span>[6]</span><div>Dosovitskiy A, Beyer L, Kolesnikov A, Weissenborn D, Zhai X, Unterthiner T, Dehghani M, Minderer M, Heigold G, Gelly S, Uszkoreit J and Houlsby N 2021 An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale <i>9th Int. Conf. on Learning Representations</i> · <a href="https://arxiv.org/abs/2010.11929v2">source</a></div></li>
+<li id="ref-7"><span>[7]</span><div>Wang F, Ren S, Zhang T, Neskovic P, Bhattad A, Xie C and Yuille A 2026 ViT-5: Vision Transformers for The Mid-2020s <a href="https://arxiv.org/abs/2602.08071v1">arXiv:2602.08071v1</a></div></li>
+<li id="ref-8"><span>[8]</span><div>Yang C, Moon J H and Bhattad A 2026 ConvNets Beat Transformers in Parameter-Matched Looped Vision Models <a href="https://arxiv.org/abs/2612.37755v1">arXiv:2612.37755v1</a></div></li>
+<li id="ref-9"><span>[9]</span><div>Su J, Ahmed M, Lu Y, Pan S, Bo W and Liu Y 2024 RoFormer: Enhanced transformer with Rotary Position Embedding <i>Neurocomputing</i> <b>568</b> 127063 (<a href="https://doi.org/10.1016/j.neucom.2023.127063">doi:10.1016/j.neucom.2023.127063</a>)</div></li>
+<li id="ref-10"><span>[10]</span><div>Kim J, Lee B, Park C, Oh Y, Kim B, Yoo T, Shin S, Han D, Shin J and Yoo K M 2025 Peri-LN: Revisiting Normalization Layer in the Transformer Architecture <i>Proc. 42nd Int. Conf. on Machine Learning (PMLR)</i> <b>267</b> 30400–30436 · <a href="https://proceedings.mlr.press/v267/kim25u.html">source</a></div></li>
+<li id="ref-11"><span>[11]</span><div>O'Reilly R C 1996 Biologically Plausible Error-Driven Learning Using Local Activation Differences: The Generalized Recirculation Algorithm <i>Neural Comput.</i> <b>8</b> 895–938 (<a href="https://doi.org/10.1162/neco.1996.8.5.895">doi:10.1162/neco.1996.8.5.895</a>)</div></li>
+<li id="ref-12"><span>[12]</span><div>Cybenko G 1989 Approximation by superpositions of a sigmoidal function <i>Math. Control Signals Syst.</i> <b>2</b> (04) 303–314 (<a href="https://doi.org/10.1007/BF02551274">doi:10.1007/BF02551274</a>)</div></li>
+<li id="ref-13"><span>[13]</span><div>Werbos P J 1990 Backpropagation through time: what it does and how to do it <i>Proc. IEEE</i> <b>78</b> (10) 1550–1560 (<a href="https://doi.org/10.1109/5.58337">doi:10.1109/5.58337</a>)</div></li>
+<li id="ref-14"><span>[14]</span><div>O'Reilly R C 2001 Generalization in Interactive Networks: The Benefits of Inhibitory Competition and Hebbian Learning <i>Neural Comput.</i> <b>13</b> (06) 1199–1241 (<a href="https://doi.org/10.1162/08997660152002834">doi:10.1162/08997660152002834</a>)</div></li>
+<li id="ref-15"><span>[15]</span><div>Gonon L and Ortega J-P 2021 Fading memory echo state networks are universal <i>Neural Netw.</i> <b>138</b> 10–13 (<a href="https://doi.org/10.1016/j.neunet.2021.01.025">doi:10.1016/j.neunet.2021.01.025</a>)</div></li>
+<li id="ref-16"><span>[16]</span><div>Yu T, Kumar S, Gupta A, Levine S, Hausman K and Finn C 2020 Gradient Surgery for Multi-Task Learning <i>Adv. Neural Inf. Process. Syst.</i> <b>33</b> 5824–5836 · <a href="https://proceedings.neurips.cc/paper_files/paper/2020/hash/3fe78a8acf5fda99de95303940a2420c-Abstract.html">source</a></div></li>
+<li id="ref-17"><span>[17]</span><div>Kerr R P 1963 Gravitational Field of a Spinning Mass as an Example of Algebraically Special Metrics <i>Phys. Rev. Lett.</i> <b>11</b> 237–238 (<a href="https://doi.org/10.1103/PhysRevLett.11.237">doi:10.1103/PhysRevLett.11.237</a>)</div></li>
+<li id="ref-18"><span>[18]</span><div>Bakun Z, Łukanty A, Untilova A, Cieślik A and Mach P 2025 Kerr geodesics in horizon-penetrating Kerr coordinates: description in terms of Weierstrass functions <i>Class. Quantum Grav.</i> <b>42</b> 015004 (<a href="https://doi.org/10.1088/1361-6382/ad9797">doi:10.1088/1361-6382/ad9797</a>)</div></li>
+<li id="ref-19"><span>[19]</span><div>Wright E 2020 Deep Star Maps 2020 <i>NASA Scientific Visualization Studio, visualization 4851, 9 September</i> · <a href="https://science.nasa.gov/svs/deep-star-maps-2020/">source</a></div></li>
+</ol></section></article></div></main>
+<footer><span>LST Flight Lab &nbsp; / &nbsp; Preprint</span><a href="#top">Back to top ↑</a></footer></div>
+<script src="data/geometry/lst_trace.js"></script><script src="vision.js"></script>
+<script src="paper.js"></script>
+</body></html>

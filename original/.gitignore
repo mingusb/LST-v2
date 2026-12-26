@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.toolchains/
+.cache/
+outputs/*
+!outputs/.gitkeep
+# *.pdf
+*.aux
+*.log
+*.tar
+*.tar.gz
+text_dump*.txt
+.antigravitycli/

@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Controller trials · LST Flight Lab</title>
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="controllers.css">
+<link rel="stylesheet" href="fresh.css">
+<link rel="stylesheet" href="zones.css">
+</head>
+<body><div class="shell">
+<header>
+ <a class="brand" href="index.html" aria-label="Liquid State Transformer"><svg viewBox="0 0 38 32" aria-hidden="true"><circle cx="19" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="19" cy="16" rx="18" ry="4.5" fill="none" stroke="currentColor" stroke-width="1.45" transform="rotate(-23 19 16)"/><circle cx="27" cy="8" r="2" fill="#ffd291"/></svg>LST <span>Flight Lab</span></a>
+ <nav><a href="index.html">Films</a><a href="study.html">Ablations</a><a href="criticality.html">Criticality</a><a href="controllers.html" aria-current="page">Control</a><a href="lorenz.html">Lorenz-96</a><a href="paper.html">Paper</a></nav>
+<a class="projectSource" href="https://github.com/mingusb/LST-v2">GitHub ↗</a></header>
+<main>
+<section class="intro row resp">
+ <div><div class="overline">Closed-loop control &nbsp; / &nbsp; Development flights</div>
+ <h1>Holding the operating point</h1>
+ <p>Can a probe preserve its internal measurements while the camera view changes? Follow one forecast at a time, then check what the corrections cost in navigation accuracy.</p>
+ <a class="textlink" href="#confirmation">Jump to held-out flights ↓</a> &nbsp; <a class="textlink" href="#zones">Check all 50 metrics ↓</a></div>
+ <label class="stack"><span>Base model &amp; seed</span><select id="base"></select></label>
+</section>
+<section class="panel flow" id="board">
+ <div class="row resp">
+  <label class="stack"><span>Controller and pose readout</span><select id="trial"></select></label>
+  <div class="inline" id="screens" role="group" aria-label="Find the most steady measurements">
+   <button id="most" class="small">Most steady</button>
+   <button id="qualified" class="small">With accuracy</button>
+   <button id="resilient" class="small">With accuracy and recovery</button>
+  </div>
+ </div>
+ <dl class="readouts">
+  <div><dt>Steady within 10⁻⁵ scales</dt><dd class="water" id="total"></dd></div>
+  <div><dt>Exactly at the reference</dt><dd id="exact"></dd></div>
+  <div><dt>Equal paired readings</dt><dd id="equal"></dd></div>
+  <div><dt>Accuracy check</dt><dd id="qualifiedState"></dd></div>
+ </dl>
+ <div id="grid" role="group" aria-label="50 measurements, ordered by number"></div>
+ <div class="legend">
+  <span class="water"><i class="swatch"></i>Exact</span>
+  <span class="indigo"><i class="swatch"></i>Within 10⁻⁵</span>
+  <span class="amber"><i class="swatch"></i>Within 0.1</span>
+  <span class="over"><i class="swatch"></i>Greater departure</span>
+ </div>
+ <p id="finding"></p>
+ <p id="durability" aria-live="polite"><span id="limit"></span> <a class="textlink" href="#stress">Inspect the response ↓</a></p>
+</section>
+<section class="panel flow block" id="inspect">
+ <div class="row resp">
+  <div><div class="overline">Measured on the live state</div><h2 id="name"></h2></div>
+  <a id="csv" class="textlink" download>Worst case by measurement ↓</a>
+ </div>
+ <div class="controls">
+  <label class="stack"><span>Measurement</span><select id="metric"></select></label>
+  <label class="stack"><span>Condition</span><select id="condition"></select></label>
+  <label class="stack"><span>Flight</span><select id="flight"></select></label>
+  <label class="stack"><span>Vertical axis</span><select id="unit"><option value="raw">Raw values</option><option value="scale">Signed departure</option></select></label>
+  <button id="peak">Worst frame</button>
+ </div>
+ <div class="legend"><span class="amber"><i class="swatch"></i>Post-burn and deployed</span><span class="water"><i class="swatch"></i>Fixed calibration value</span><span id="record" role="status"></span></div>
+ <canvas id="chart" class="chart" aria-label="Recorded measurement and reference"></canvas>
+ <input type="range" class="full" id="traceTime" min="0" max="39" value="0" aria-label="Forecast target">
+ <dl class="readouts">
+  <div><dt>Target exposure</dt><dd id="traceFrame"></dd></div>
+  <div><dt>Reference</dt><dd id="before" class="water"></dd></div>
+  <div><dt>Both replays</dt><dd id="reading" class="amber"></dd></div>
+  <div><dt>Distance in scales</dt><dd id="error"></dd></div>
+ </dl>
+ <p class="dim" id="detail"></p>
+</section>
+<section class="block flow">
+ <div class="row resp">
+  <div><div class="overline">Control and prediction</div><h2>Which corrections help?</h2></div>
+  <div class="controls">
+   <label class="stack"><span>Compare accuracy on</span><select id="task"></select></label>
+   <a class="textlink" href="data/controllers/summary.csv" download>All trials ↓</a>
+  </div>
+ </div>
+ <div class="scroll"><table id="costs"><thead><tr><th>Controller</th><th>Readout</th><th>Steady / 50</th><th>Bearing</th><th>Radius</th><th>RGB MAE</th><th>Drive change</th><th>Accuracy</th></tr></thead><tbody></tbody></table></div>
+ <p>Steadiness uses the largest departure across all 1,792 points, including calibration. Accuracy passes when both mean absolute bearing error and RGB error are at most 10% higher than the unmodified model in each development condition. The table also shows relative radius error and the mean size of the controller action relative to the encoded camera input.</p>
+</section>
+<section class="panel block flow" id="stress" hidden>
+ <div class="row resp">
+  <div><div class="overline">One altered exposure</div><h2>Does a disturbance fade?</h2></div>
+  <div class="controls"><label class="stack"><span>Flight type</span><select id="test"></select></label>
+    <label class="stack"><span>Change at exposure 8</span><select id="switch"><option value="0">One brightness level</option><option value="1">A different flight</option></select></label></div>
+ </div>
+ <div class="legend"><span class="water"><i class="swatch"></i>Median ratio</span><span class="amber"><i class="swatch"></i>Largest ratio at each step</span><span class="over">1 = initial difference</span></div>
+ <canvas id="response" class="chart" aria-label="Disturbance ratio, logarithmic vertical axis"></canvas>
+ <p id="recovery"></p>
+ <p class="dim">Two copies see the same remaining frames. The ratio compares the RMS difference in memory to the difference just after the changed frame. It includes the updated keys, values, delayed state and six preceding states. The pose readout has no path back into this memory.</p>
+</section>
+<section class="panel block flow" id="confirmation" hidden>
+ <div class="row resp">
+  <div><div class="overline">Frozen design &nbsp; / &nbsp; Held-out flights</div><h2>Does the result travel?</h2></div>
+  <a class="textlink" id="holdCsv" download>All 50 measurements by condition ↓</a>
+ </div>
+ <p id="designHint">Choose a controller below to inspect its worst frame. Each count includes all six conditions. A dot beside a count marks a missed accuracy or recovery check.</p>
+ <div class="designs" id="designCards" role="group" aria-label="Held-out results across training seeds"></div>
+ <p id="holdSummary"></p>
+ <div class="controls">
+  <label class="stack"><span>Frozen controller</span><select id="holdDesign"></select></label>
+  <label class="stack"><span>Training seed</span><select id="holdSeed"></select></label>
+  <label class="stack"><span>Flight condition</span><select id="holdScene"></select></label>
+ </div>
+ <dl class="readouts">
+  <div><dt>Steady over six conditions</dt><dd id="holdScore" class="water"></dd></div>
+  <div><dt>Paired readings</dt><dd id="holdPairs"></dd></div>
+  <div><dt>Ordinary accuracy</dt><dd id="holdAccuracy"></dd></div>
+  <div><dt>Recovery at step 30</dt><dd id="holdImpulse"></dd></div>
+ </dl>
+ <p id="holdRule" class="dim"></p>
+ <div class="scroll"><table id="holdTable"><thead><tr><th>Model</th><th>Steady / 50</th><th>Bearing</th><th>Radius</th><th>RGB MAE</th><th>Hold last image</th><th>Drive change</th></tr></thead><tbody></tbody></table></div>
+ <p id="holdCaption"></p>
+ <div class="metricTiles" id="holdGrid" role="group" aria-label="Worst deviations in the selected test condition"></div>
+ <div class="legend">
+  <span class="water"><i class="swatch"></i>Exact</span>
+  <span class="indigo"><i class="swatch"></i>Within 10⁻⁵</span>
+  <span class="amber"><i class="swatch"></i>Within 0.1</span>
+  <span class="over"><i class="swatch"></i>Greater departure</span>
+ </div>
+ <div id="holdDetail" aria-live="polite">
+  <h3 id="holdName"></h3>
+  <p id="holdRef" class="dim"></p>
+  <div id="holdComparisons"></div>
+ </div>
+ <details>
+  <summary>How to read these checks</summary>
+  <p>We fixed the controller, the pose readout training schedule, the test flights and the comparison rules before running this trial. Each independently trained network has its own post-burn reference. A reading counts as steady only if its largest departure stays within 0.00001 of its calibration scale. Pairing checks whether the post-burn and deployed models give identical readings at each position.</p>
+  <p>Ordinary accuracy requires both bearing and RGB errors to stay within 1.10 times the original model’s errors for the camera, instrument and self-fed conditions. Recovery requires less than the initial memory difference after 30 further exposures in all 64 disturbances. Both scores are for the entire seed.</p>
+  <p>The history-only comparison gives the same extra pose readout to the unmodified network. The camera and instrument conditions reuse the same 32 ordinary flights. Each forecast has its own score, so the number of readings is much larger than the number of independent flights.</p>
+  <p class="dim" id="holdLock"></p>
+ </details>
+</section>
+<section class="panel block flow" id="reserve" hidden>
+ <div class="row resp">
+  <div><div class="overline">Camera only &nbsp; / &nbsp; 96 new flights</div><h2>Can a second correction save the forecast?</h2></div>
+  <a class="textlink" href="data/controllers/fresh.csv" download>Paired scores ↓</a>
+ </div>
+ <p>The same probe flies each route twice. A second attempt is allowed only when the first correction misses its internal target. It can use 50% more drive. We keep the original burn reference and the same strict tolerance on all 50 measurements.</p>
+ <div class="scroll">
+  <table id="reserveTable">
+   <thead><tr><th>Controller · seed</th><th>Steady / 50</th><th>Retries</th><th>Flights with retries</th><th>Bearing error</th><th>RGB error</th></tr></thead>
+   <tbody></tbody>
+  </table>
+ </div>
+ <p class="dim" id="reserveSummary"></p>
+ <div class="reserveBox">
+  <div class="reservePicture">
+   <canvas id="cameraTile" width="64" height="32" role="img" aria-label="Actual target exposure"></canvas>
+   <div class="row"><span>Simulator · 64 × 32</span><span id="tileId"></span></div>
+   <p id="reserveRadius"></p>
+  </div>
+  <div class="reserveControls">
+   <div class="row"><h3 id="reserveTitle"></h3><button class="small" id="reserveJump">Next retry</button></div>
+   <label class="reserveRange"><span id="reserveFlightNum"></span><input aria-label="Camera flight" id="reserveFlight" type="range" min="1" max="96" value="1"></label>
+   <label class="reserveRange"><span id="reserveTickNum"></span><input aria-label="Forecast target" id="reserveTick" type="range" min="8" max="47" value="8"></label>
+   <div id="reserveStrip" aria-hidden="true"></div>
+   <p class="dim">Each column shows one forecast. The top row uses the original controller and the bottom row allows a retry.</p>
+  </div>
+ </div>
+ <div class="reserveHistory">
+  <div class="row"><span class="overline">Camera sequence</span><span id="reserveSpan" class="dim"></span></div>
+  <div id="reserveFrames" role="group" aria-label="Jump to a nearby simulator frame"></div>
+  <p id="reserveExposure" class="dim"></p>
+ </div>
+ <p id="reserveReading" aria-live="polite"></p>
+ <p id="reserveFlightScores" class="dim"></p>
+ <details>
+  <summary>How the trials were paired</summary>
+  <p id="reservePrecision"></p>
+  <p>The six comparisons share the same trajectories. We locked the camera seed, two parent designs, three model seeds, correction limit and trigger before rendering the inputs. Each run starts from empty memory. The first seven internal states fill the history. Predictions for targets 8–47 use information through the preceding exposure only. The image above is the actual target, shown afterwards.</p>
+  <p>A retry starts when the largest residual in the drive solver exceeds 0.000004 pilot scales. The final test measures the real network after the correction. A measurement must stay within 0.00001 scales across all 3,840 forecasts to count as steady. Every observation is also checked against a replay from the post-burn checkpoint.</p>
+  <p id="reserveLock" class="dim"></p>
+ </details>
+</section>
+<section class="panel block flow" id="zones" hidden>
+  <div class="row resp">
+    <div><div class="overline">Which targets can be held?</div><h2>Burn-in point and pilot range</h2></div>
+    <div class="inline">
+      <label class="stack">Evaluation<select id="zoneGroup"><option value="pooled">All conditions</option><option value="camera">Camera · retry allowed</option><option value="mixed">Mixed · one attempt</option></select></label>
+      <label class="stack">Training seed<select id="zoneFit"><option value="all">All three</option><option>101</option><option>202</option><option>303</option></select></label>
+    </div>
+  </div>
+  <p>Keeping a value steady and keeping it inside a useful range are separate tests. During inference the burn-in point stays fixed for each fit. The pilot range runs from the fifth to the 95th percentile measured during calibration.</p>
+  <div class="zoneScores" role="group" aria-label="Filter the diagnostic table">
+    <button type="button" data-set="all"><b>50</b>All metrics</button>
+    <button type="button" data-set="held"><b>–</b>Steady</button>
+    <button type="button" data-set="within"><b>–</b>In range</button>
+    <button type="button" data-set="both"><b>–</b>Both</button>
+    <button type="button" data-set="neither"><b>–</b>Neither</button>
+  </div>
+  <div class="zoneMemo">
+    <div><span>Best possible with any fixed target</span><strong id="zoneBest"></strong></div>
+    <p id="zoneVerdict"></p>
+  </div>
+  <div class="zoneFilter">
+    <label class="stack">Show rows
+      <select id="zoneWhich">
+        <option value="all">All metrics</option><option value="held">Steady</option>
+        <option value="within">In range</option><option value="both">Both</option>
+        <option value="heldOnly">Steady outside range</option><option value="rangeOnly">In range but varying</option>
+        <option value="neither">Neither</option>
+      </select>
+    </label>
+    <label class="stack">Find a metric<input id="zoneFind" type="search" placeholder="Number or name" autocomplete="off"></label>
+    <span id="zoneCount" role="status"></span>
+  </div>
+  <div class="scroll zoneScroll" role="region" tabindex="0" aria-label="Diagnostic counts and exact fixed-target bounds">
+    <table id="zoneTable">
+      <thead><tr><th scope="col">Metric</th><th scope="col">Steady</th><th scope="col">In range</th>
+        <th scope="col">Off point</th><th scope="col">Outside</th><th scope="col">Worst drift</th><th scope="col">Best drift</th></tr></thead>
+      <tbody id="zoneRows"></tbody>
+    </table>
+  </div>
+  <p class="zoneHelp" id="zoneSize"></p>
+  <div id="zoneDetail" class="zoneDetail">
+    <div class="row resp"><h3 id="zoneName">Metric details</h3><span id="zoneStatus"></span></div>
+    <div id="zoneEnvelope" class="scroll"></div>
+    <p id="zoneText"></p>
+    <div class="timeChecks" aria-label="Variation within each sequence">
+      <dl><dt>Sequences missing the burn-in point</dt><dd id="seqAffected"></dd></dl>
+      <dl><dt>No constant fits the sequence</dt><dd id="seqImpossible"></dd></dl>
+      <dl><dt>No constant fits the second half</dt><dd id="seqLate"></dd></dl>
+      <dl><dt>Consecutive readings too far apart</dt><dd id="seqPairs"></dd></dl>
+    </div>
+    <p id="seqExplain"></p>
+  </div>
+  <details id="posthoc"><summary>What happened on the seven difficult sequences?</summary>
+    <p>The controller directly targeted seven metrics. In the mixed test, at least one of the seven missed the point at <strong id="spikeTotal"></strong>. These misses came from seven runs across four groups. The records below come from later reruns of those groups, chosen because they contained misses. The original comparison above stays unchanged.</p>
+    <p>For a large residual, the solver could try a second correction up to 1.5 times the first budget. The count of steady metrics uses all 50. The two error columns show mean angular error in degrees.</p>
+    <div class="scroll"><table id="retryStudy" aria-label="Post-hoc reruns of groups with difficult sequences">
+      <thead><tr><th>Group</th><th>Seed</th><th>Retries</th><th>Misses</th><th>Steady</th><th>Error before</th><th>Error after</th></tr></thead>
+      <tbody id="retryRows"></tbody>
+    </table></div>
+    <p id="retryInterpret"></p>
+    <p class="dim">These four reruns and the independent test on 96 additional camera trajectories have different selection rules. The retry was specified in advance for the 96 new trajectories. Some readings in the first rerun also differed slightly on steps without a prior intervention in that sequence. The largest such difference was below the point tolerance.</p>
+    <div class="inline"><a class="textlink" download href="data/controllers/persistence.json">Time and retry counts ↓</a><a href="#reserve" class="textlink">See the independent test →</a></div>
+  </details>
+  <details><summary>How the audit works</summary>
+    <p>Each row must pass at every scored position in the selected fits. A point miss is a deviation greater than 0.00001 times the pilot scale. A range miss is any measurement below the lower limit or above the upper limit. Counts sum across fits. Each fit sees the same test sequences.</p>
+    <p>For any fixed reference the smallest possible worst drift is half the observed range divided by the scale. “Best drift” takes the largest of those bounds across the selected fits. A new centre may differ for each fit. Test extrema never select the actual burn-in point.</p>
+    <p>The optional <code>zone29</code> training setting keeps only rows that stayed inside the pilot intervals under all tested conditions. <code>fixed38</code> keeps the rows steady on the extra camera sequences. These choices follow the analysis. The results shown here come from the original models trained with the full set of objectives.</p>
+    <div class="inline"><a class="textlink" href="proofs.html#maintenance">Read the fixed-target proof →</a>
+      <a class="textlink" download href="data/controllers/zones.json">Measurements ↓</a>
+      <a class="textlink" download href="data/controllers/centres.json">Bounds ↓</a>
+    </div>
+  </details>
+</section>
+<section class="panel block flow" id="memory" hidden>
+ <div class="row resp">
+  <div><div class="overline">Memory test &nbsp; / &nbsp; Paired flights</div><h2>Which side of the orbit?</h2></div>
+  <a class="textlink" href="data/controllers/twins.csv" download>All bearing estimates ↓</a>
+ </div>
+ <p>Two probes fly half an orbit apart. We show the model the first eight images of each flight, then withhold the rest. A simulated star tracker supplies a new fix when they complete a lap. Just before that fix, both probes have received the same eight packets. A predictor restricted to those packets has a mean error of 90° across each pair.</p>
+ <div class="controls">
+  <label class="stack"><span>Frozen controller</span><select id="pairDesign"></select></label>
+  <label class="stack"><span>Measurements</span><select id="pairMoment"></select></label>
+ </div>
+ <div class="pairLayout">
+  <div class="pairPlot">
+   <h3 id="pairTitle"></h3>
+   <p class="dim" id="pairCoverage"></p>
+   <div id="pairBars" role="group" aria-label="Choose the predictor shown on the bearing chart"></div>
+   <p class="dim">Shorter bars indicate smaller errors. The vertical mark is 90°.</p>
+   <p id="pairEstimate" aria-live="polite"></p>
+  </div>
+  <div class="pairInstrument">
+   <div class="row">
+    <label class="row"><span>Seed</span><select id="pairSeed"></select></label>
+    <label for="pairRange" id="pairLabel"></label>
+   </div>
+   <canvas id="pairCompass" role="img" aria-describedby="pairDegrees"></canvas>
+   <div class="pairKey"><span class="water">● Probe A</span><span class="amber">● Probe B</span><span>○ True bearing</span></div>
+   <div class="row">
+    <button class="small" id="pairPrev" aria-label="Previous pair">‹</button>
+    <input type="range" id="pairRange" value="1" min="1" max="64" aria-label="Flight pair">
+    <button class="small" id="pairNext" aria-label="Next pair">›</button>
+   </div>
+   <div id="pairDegrees" aria-live="polite"></div>
+  </div>
+ </div>
+ <div class="row" style="flex-wrap:wrap;gap:12px">
+  <span class="dim">Pair 21 · seed 303 · step +9</span>
+  <button class="small" type="button" id="pairEarly">Show post-burn</button>
+  <button class="small" type="button" id="pairFitted">Show history</button>
+  <a class="textlink" href="proofs.html#bearings">Test all 64 pairs with added error →</a>
+ </div>
+ <details><summary>How the pairs and estimates were checked</summary>
+   <p>All six forecasts use the same packets. The two post-burn heads show the detector immediately after calibration. The original output uses its trained pose head. History uses the current state and its changes over one and three steps. Each controller has a separate fit on the same training flights. The compass displays a single pair and seed. The bars average both members of each pair and every completed training seed.</p>
+   <p>The two histories are checked for identical packets at both −1 and +9, the two points with eight shared inputs. Each target pair differs by 180° at all six measurement times. The time labels refer to the last packet received. Each bearing is predicted one exposure ahead. The intervals resample 64 independent pairs with replacement 4,000 times, averaging matched training runs within each pair. They describe uncertainty across orbits for these fits.</p>
+   <p id="pairChecks"></p>
+ </details>
+</section>
+<section class="panel flow block" id="feasibility">
+ <div class="row resp">
+   <div><div class="overline">Two consecutive observations</div>
+    <h2>Can the same target occur twice?</h2></div>
+   <a href="data/controllers/repeatability.csv" class="textlink" download>All checked models ↓</a>
+ </div>
+ <p>Four measurements depend on the same movement of the hidden state. Holding energy, variance error and turning angle fixed limits the possible values of measurement 30, the jerk ratio. This check uses the recorded target for the selected model above.</p>
+ <div class="overlapChart">
+   <canvas id="allowedJerk" aria-label="Possible jerk ratios at a constant energy, turning angle and variance error"></canvas>
+   <div class="legend"><span class="water"><i class="swatch"></i>Recorded after burn-in</span>
+   <span class="amber"><i class="swatch"></i>Implied by the other three measurements</span></div>
+ </div>
+ <dl class="readouts compact">
+  <div><dt>Recorded jerk</dt><dd id="measuredJerk" class="water"></dd></div>
+  <div><dt>Closest allowed jerk</dt><dd id="impliedJerk" class="amber"></dd></div>
+  <div><dt>Gap in scales</dt><dd id="jerkGap"></dd></div>
+ </dl>
+ <p id="excluded"></p>
+ <details><summary>Where the possible values come from</summary>
+  <p>Measurement 45 records the absolute relative error in variance. Each of two frames can be above or below the reference variance. For each choice, measurement 24 gives the step length. Measurement 47 fixes the angle between the two steps. The length of the difference between those steps then follows from the law of cosines.</p>
+  <p>The plotted values assume exact equality in the other three measurements. The tolerance test also lets all four values move within their own limits. It uses the same small constants as the monitor and real arithmetic on recorded values. It tests the reference itself, independent of controller performance.</p>
+  <div class="inline"><button class="small" data-m="24">24 · Energy</button><button class="small" data-m="30">30 · Jerk</button><button class="small" data-m="45">45 · Variance</button><button class="small" data-m="47">47 · Turn</button></div>
+ </details>
+</section>
+<section class="two block">
+ <div class="panel flow">
+  <h2>What counts as steady?</h2>
+  <p>The reference is one real observation after burn-in, chosen near the middle of the calibration measurements. Every new value is compared with that fixed number using a scale chosen before the trial. A single departure above 0.00001 on that scale is enough to fail the strict check.</p>
+  <p>The two replays ask a separate question. They use the post-burn checkpoint and the trained model on the same inputs with the same control law. The pose head changes. When the internal measurements match, their traces lie on top of one another.</p>
+ </div>
+ <div class="panel flow">
+  <h2>What can the probe know?</h2>
+  <p>The controller uses the current packet and its own past. It can redistribute attention or correct the encoded camera input and the input to the temporal layers. Each correction must reproduce the recorded state when the network runs again.</p>
+  <p>Measurement 43 needs the next exposure to calculate surprise. It is scored after the prediction. Several measurements share the same operators, so a single change can affect many rows.</p>
+  <a href="criticality.html" class="textlink">View the original burn-in comparison →</a>
+ </div>
+</section>
+</main><footer><span>LST Flight Lab &nbsp; / &nbsp; Exploratory controls</span><a href="paper.html">Read the preprint</a></footer>
+</div>
+<script src="chart.js"></script><script src="data/controllers/index.js"></script><script src="data/controllers/repeatability.js"></script><script src="controllers.js"></script>
+<script src="data/controllers/confirmation.js"></script><script src="data/controllers/confirmation_path_shape.js"></script><script src="data/controllers/confirmation_path_window.js"></script><script src="confirmation.js"></script>
+<script src="data/controllers/margins.js"></script><script src="data/controllers/twins.js"></script><script src="twins.js"></script>
+<script src="data/controllers/fresh.js"></script><script src="fresh.js"></script>
+<script src="data/controllers/zones.js"></script><script src="data/controllers/persistence.js"></script><script src="zones.js"></script>
+</body>
+</html>

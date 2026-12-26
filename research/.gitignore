@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+*.part
+*.pending
+/data/
+/tmp/
+/movies/
+/output/site/
+/output/manuscript/
+/output/repository/
+/experiments/previews/

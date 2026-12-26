@@ -1,0 +1,17 @@
+{
+  "input": {
+    "original": {
+      "eclipse": "27d97f308204a0641dd7cfde42f2a78528759bdc335189c7d4b84ab7921d91bb",
+      "flare": "d8043bfbadfe7a23159d9f47d578de0bf1da76144c4aa46b82549f58466c876c"
+    },
+    "width": 1280,
+    "quality": 20,
+    "frames": 300,
+    "fps": 24
+  },
+  "sha256": "20ec8ecc244db3106e42dd75e5c32a6886248d037bc0b56f49239b84538b0500",
+  "bytes": 15278287,
+  "width": 1280,
+  "height": 1280,
+  "fps": 24.0
+}

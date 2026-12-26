@@ -1,0 +1,3 @@
+**[Flight Lab](https://mingusb.github.io/LST-v2/)** · **[Preprint PDF](research/output/pdf/Liquid_State_Transformer.pdf)** · [Code and experiments](research/) · [Lean proofs](research/formal/) · [Original implementation](original/)
+
+[![Liquid State Transformer. How long can a Transformer remember a bit? Four glass plates carry a loop of cyan light beside a black hole. The vision transformer divides a frame into 32 patches. The Liquid State Transformer feeds past outputs back into the model and predicts the probe’s next bearing. On 64 pairs of simulated flights, mean bearing error fell from 90° without feedback to 19.81° with feedback. Click to read the paper by Brian Mingus.](project-overview.png)](research/output/pdf/Liquid_State_Transformer.pdf)

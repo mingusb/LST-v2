@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Ablations · LST</title><link rel="stylesheet" href="studio.css"></head>
+<body><div class="shell"><header><a class="brand" href="index.html" aria-label="Liquid State Transformer"><svg viewBox="0 0 38 32" aria-hidden="true"><circle cx="19" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="19" cy="16" rx="18" ry="4.5" fill="none" stroke="currentColor" stroke-width="1.45" transform="rotate(-23 19 16)"/><circle cx="27" cy="8" r="2" fill="#ffd291"/></svg>LST <span>Flight Lab</span></a><nav><a href="index.html">Films</a><a aria-current="page" href="study.html">Ablations</a><a href="criticality.html">Criticality</a><a href="controllers.html">Control</a><a href="lorenz.html">Lorenz-96</a><a href="paper.html">Paper</a></nav><a class="projectSource" href="https://github.com/mingusb/LST-v2">GitHub ↗</a></header>
+<main>
+<section class="row intro resp">
+ <div><div class="overline" id="count">Held-out trials</div><h1>Which parts matter?</h1>
+ <p>Compare two trained networks on the same flights. The opposing-orbit test asks whether a model remembers an earlier direction when we stop supplying images.</p></div>
+ <div class="inline"><a href="data/paired.csv" download>Paired results ↓</a><a href="data/per_seed.csv" download>Per seed ↓</a></div>
+</section>
+<div class="controls bar">
+ <label class="stack"><span>Training seed</span><select id="seed"></select></label>
+ <label class="stack grow widepick"><span>Outcome</span><select id="metric"></select></label>
+ <label class="stack grow widepick"><span class="amber">Network A</span><select id="netA"></select></label>
+ <label class="stack grow widepick"><span class="water">Network B</span><select id="netB"></select></label>
+ <button class="small" id="switch" aria-label="Swap networks">⇄</button>
+</div>
+<div class="studyGrid">
+ <figure class="panel flow">
+  <div class="row resp"><h2 id="comparison">Comparison</h2><span class="flag" id="units"></span></div>
+  <dl class="readouts">
+   <div><dt id="labelA"></dt><dd class="amber" id="aMean"></dd></div>
+   <div><dt id="labelB"></dt><dd class="water" id="bMean"></dd></div>
+   <div><dt>Difference A − B</dt><dd id="gap"></dd></div>
+  </dl>
+  <canvas class="trace chart" id="pairs" data-hover="yes" aria-label="Held-out measurements for both models on paired flights"></canvas>
+  <div class="legend" id="keys"></div>
+  <label class="stack"><span id="trial"></span><input id="trialNo" class="full" min="1" max="64" value="1" type="range" aria-label="Choose a test trial"></label>
+  <p class="dim" id="method"></p>
+ </figure>
+ <aside class="panel flow" id="changes">
+  <div class="overline">What changed</div>
+  <section class="flow"><h3 class="amber" id="nameA"></h3><p id="noteA"></p><div class="dim" id="sizeA"></div></section>
+  <hr>
+  <section class="flow"><h3 class="water" id="nameB"></h3><p id="noteB"></p><div class="dim" id="sizeB"></div></section>
+  <hr>
+  <p id="equity"></p>
+ </aside>
+</div>
+<div class="content flow">
+ <section class="panel flow">
+  <div class="row resp"><div><h2>Results by configuration</h2><p id="scope"></p></div>
+    <div class="controls"><label class="stack"><span>Family</span><select id="family"></select></label>
+    <label class="stack"><span>Order</span><select id="order"><option value="group">Experiment order</option><option value="score">Best selected score</option><option value="size">Fewest parameters</option></select></label></div>
+  </div>
+  <div class="scroll ledger" tabindex="0" aria-label="Ablations by configuration">
+   <table><thead><tr><th>Configuration</th><th>Fits</th><th id="headline">Primary score</th><th>Δ vs full</th><th>95% interval</th><th>RGB MAE</th><th>Gap + instruments</th><th>Opposing pairs</th><th>Crossing ±3</th><th>Ignition ±15°</th></tr></thead><tbody id="variants"></tbody></table>
+  </div>
+  <p>Choose a row to compare it against network B. The interval is the 2.5th–97.5th percentile of 4,000 paired resamples of whole trials. For pooled results, the same training seeds are averaged for each trial first. The interval describes flight sampling with the fitted weights held fixed.</p>
+ </section>
+ <div class="two">
+  <section class="panel flow">
+   <h2>The eight-frame ambiguity</h2>
+   <p>Each orbit has a partner rotated half a turn. We supply the first eight camera images, then withhold the rest. Just before the tracker supplies a new direction, the last eight instrument packets match exactly. The true directions differ by 180°. A deterministic predictor using only these packets gives the same answer twice and averages 90° error.</p>
+   <p>The full model can use a delayed state. A longer window is another possible source of memory. Each pair counts once when comparing errors.</p>
+  </section>
+  <section class="panel flow">
+   <h2>One command, then free fall</h2>
+   <p>At each eligible exposure the model estimates the next longitude. The controller fires one fixed impulse at the first opportunity near the command longitude, or at the final time if it misses the window. An independent simulation then propagates the new trajectory.</p>
+   <p id="controls"></p>
+  </section>
+ </div>
+ <section class="panel flow" id="decoderLab">
+  <div class="row resp">
+   <div><div class="overline">A second test &nbsp; / &nbsp; 1,280 × 640</div>
+    <h2>Which inputs help predict the next frame?</h2></div>
+   <div class="controls">
+    <label class="stack"><span>Flight family</span><select id="resolutionBank">
+      <option value="all">All four families</option><option value="test">Ordinary approaches</option>
+      <option value="whirl_test">Long orbits</option><option value="dense_test">Dense sampling</option>
+      <option value="polar_test">Polar flights</option></select></label>
+    <label class="stack"><span>Image score</span><select id="resolutionMetric">
+      <option value="0">Mean absolute error</option><option value="1">Mean squared error</option>
+      <option value="2">Edge error</option><option value="3">Structural similarity</option>
+    </select></label>
+   </div>
+  </div>
+  <p>We refit the image decoder after removing each input. The full decoder receives two recent images, motion and color estimates from the LST, and its hidden state. The navigation head is scored separately.</p>
+  <div id="resolutionPlot" aria-label="Native forecast scores"></div>
+  <div class="row resp"><p class="dim" id="resolutionNote"></p><a class="textlink" href="data/decoder.csv" download>All frame scores ↓</a></div>
+  <p id="resolutionFinding" aria-live="polite"></p>
+  <details><summary>How to read the intervals</summary>
+   <p id="resolutionMethod"></p>
+   <p>The model without recurrent inputs uses only its recent images. Removing the previous full-size frame leaves the model’s lower-resolution memory available. The final three rows compare simpler display methods using the full model or the last observation. The scores come from decoder output before the additional sky and limb processing used in the film player.</p>
+  </details>
+ </section>
+ <section class="panel flow">
+  <h2>What these scores cover</h2><p id="counts"></p>
+  <p>RGB error is mean absolute error in the 64 × 32 detector, on a scale from zero to one. A crossing is timely if the first estimated entry falls within three exposures of the simulated crossing. In the separate 12-image test we withhold images 17–28 and average the angular error over the affected predictions. In self-fed evaluation, ten real observations precede twelve recursive predictions.</p>
+  <p>All networks share the same training and test banks. The lock experiments can use additional training and a new pose readout. They measure the cost of preserving dynamics. Compare them separately from single-component removals.</p>
+  <div class="legend"><a href="criticality.html">Inspect criticality</a><a href="lorenz.html">Check Lorenz-96 controls</a><a href="paper.html">Experimental protocol</a></div>
+ </section>
+</div></main><footer><span>Liquid State Transformer &nbsp; / &nbsp; Research preview</span><span>Paired flight-level measurements</span></footer></div>
+<script src="chart.js"></script>
+<script src="data/study.js"></script>
+<script src="study.js"></script>
+<script src="data/decoder.js"></script>
+<script src="decoder.js"></script>
+</body></html>

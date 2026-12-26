@@ -1,0 +1,18 @@
+{
+  "origin": {
+    "id": "north",
+    "frame": 681,
+    "source": "48a82224b1798e0cc1346075f93ac04022cb11cb11e0ec2df9d9bc174030d9bb",
+    "index": 680,
+    "version": "phase",
+    "fps": 24.0,
+    "model": "full",
+    "grid": [
+      "input",
+      "native",
+      "actual",
+      "projected"
+    ]
+  },
+  "sha256": "afbe1b946f022fbee78cb0727ebfb99854a408ad3e922df30fd8b675953010b7"
+}

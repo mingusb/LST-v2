@@ -1,0 +1,662 @@
+[
+  {
+    "key": "mingus",
+    "type": "manuscript",
+    "authors": [
+      "Brian Mingus"
+    ],
+    "year": "n.d.",
+    "title": "Liquid Criticality: Preventing the Autoregressive Collapse of Transformers in Continuous Chaotic Systems",
+    "venue": "Cognatory, LLC, research manuscript",
+    "volume": "",
+    "pages": "",
+    "id": "",
+    "url": "https://brianmingus.com/papers/liquid-criticality.pdf",
+    "locator": "Collection cover, abstract and methods",
+    "claim": "The project started with criticality burn-in, an Euler update and multi-step prediction on Lorenz-96. The source describes 16 constraints. The later 50-row implementation is a separate development.",
+    "caution": "The cover gives September 2026 as the date it was added to the collection. The underlying manuscript is explicitly undated.",
+    "evidence": "liquid"
+  },
+  {
+    "key": "lorenz",
+    "type": "conference",
+    "authors": [
+      "Edward N. Lorenz"
+    ],
+    "year": "1995",
+    "title": "Predictability: a problem partly solved",
+    "venue": "Seminar on Predictability (Reading, 4–8 September 1995) (ECMWF)",
+    "volume": "1",
+    "pages": "1–18",
+    "id": "",
+    "url": "https://www.ecmwf.int/en/elibrary/75462-predictability-problem-partly-solved",
+    "locator": "Page 4, equation (1)",
+    "claim": "Periodic quadratic dynamics of the Lorenz-96 benchmark. The experiment sets K to 64 and forcing to 8.",
+    "caution": "The host lists 1995. The name Lorenz-96 is retained as conventional terminology. The catalogue identifies a conference paper despite a misleading record type in the BibTeX download.",
+    "evidence": "lorenz"
+  },
+  {
+    "key": "mozer",
+    "type": "preprint",
+    "authors": [
+      "Michael C. Mozer",
+      "Shoaib Ahmed Siddiqui",
+      "Danny Sawyer",
+      "Sunny Sanyal",
+      "Rosanne Liu"
+    ],
+    "year": "2026",
+    "title": "Recirculation",
+    "venue": "arXiv",
+    "volume": "",
+    "pages": "",
+    "id": "2608.17981v3",
+    "url": "https://arxiv.org/abs/2608.17981v3",
+    "locator": "Pages 3–4, source and destination layers",
+    "claim": "Delayed mixing of deep activations into shallower layers motivates the one-step feedback path.",
+    "caution": "Their inference-time method motivated a related trainable gate. It supplies no accuracy estimate for this model or these movies.",
+    "evidence": "mozer"
+  },
+  {
+    "key": "gene",
+    "type": "journal",
+    "authors": [
+      "Randall C. O'Reilly"
+    ],
+    "year": "1996",
+    "title": "Biologically Plausible Error-Driven Learning Using Local Activation Differences: The Generalized Recirculation Algorithm",
+    "venue": "Neural Comput.",
+    "volume": "8",
+    "pages": "895–938",
+    "id": "10.1162/neco.1996.8.5.895",
+    "url": "https://randalloreilly.com/papers/OReilly96.pdf",
+    "locator": "Abstract and the discussion of plus and minus phases",
+    "claim": "Bidirectional settling and activation differences motivate a training-only auxiliary loss.",
+    "caution": "The present implementation uses automatic differentiation and a symmetry penalty. The biological learning rule is not reproduced in full.",
+    "evidence": "gene"
+  },
+  {
+    "key": "pcgrad",
+    "type": "conference",
+    "authors": [
+      "Tianhe Yu",
+      "Saurabh Kumar",
+      "Abhishek Gupta",
+      "Sergey Levine",
+      "Karol Hausman",
+      "Chelsea Finn"
+    ],
+    "year": "2020",
+    "title": "Gradient Surgery for Multi-Task Learning",
+    "venue": "Adv. Neural Inf. Process. Syst.",
+    "volume": "33",
+    "pages": "5824–5836",
+    "id": "",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2020/hash/3fe78a8acf5fda99de95303940a2420c-Abstract.html",
+    "locator": "Algorithm 1, page 4 of the proceedings PDF",
+    "claim": "Projecting conflicting gradients motivates the multi-objective optimizer used in burn-in.",
+    "caution": "The bottleneck formulation, choice of diagnostics and interval penalty are project-specific.",
+    "evidence": "pcgrad"
+  },
+  {
+    "key": "kerr",
+    "type": "journal",
+    "authors": [
+      "Roy P. Kerr"
+    ],
+    "year": "1963",
+    "title": "Gravitational Field of a Spinning Mass as an Example of Algebraically Special Metrics",
+    "venue": "Phys. Rev. Lett.",
+    "volume": "11",
+    "pages": "237–238",
+    "id": "10.1103/PhysRevLett.11.237",
+    "url": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.11.237",
+    "locator": "Original solution, pages 237–238",
+    "claim": "Source of the rotating vacuum spacetime adopted for this experiment.",
+    "caution": "The accretion disk, observer, optics and network are additional modeling choices.",
+    "evidence": ""
+  },
+  {
+    "key": "perlick",
+    "type": "journal",
+    "authors": [
+      "Volker Perlick",
+      "Oleg Yu. Tsupko"
+    ],
+    "year": "2022",
+    "title": "Calculating black hole shadows: Review of analytical studies",
+    "venue": "Phys. Rep.",
+    "volume": "947",
+    "pages": "1–39",
+    "id": "10.1016/j.physrep.2021.10.004",
+    "url": "https://arxiv.org/abs/2105.07101v2",
+    "locator": "Discussion of Schwarzschild and Kerr shadows, including the review PDF on pages 6–7",
+    "claim": "The observed shadow depends on viewing geometry. Its boundary and the event horizon are different objects.",
+    "caution": "The measured bright contour can also be partially occluded by the disk. A circular fit is an optical approximation.",
+    "evidence": ""
+  },
+  {
+    "key": "reddy",
+    "type": "web",
+    "authors": [
+      "Francis Reddy"
+    ],
+    "year": "2024",
+    "title": "New NASA Black Hole Visualization Takes Viewers Beyond the Brink",
+    "venue": "NASA Science, 6 May",
+    "volume": "",
+    "pages": "",
+    "id": "",
+    "url": "https://science.nasa.gov/universe/black-holes/supermassive-black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/",
+    "locator": "Lead and the explanation of the falling camera",
+    "claim": "A public example of communicating an event-horizon crossing from the camera’s perspective.",
+    "caution": "The visualizations were created by Jeremy Schnittman with Brian Powell. The present films have their own trajectories and pixels.",
+    "evidence": ""
+  },
+  {
+    "key": "teo",
+    "type": "journal",
+    "authors": [
+      "Edward Teo"
+    ],
+    "year": "2021",
+    "title": "Spherical orbits around a Kerr black hole",
+    "venue": "Gen. Relativ. Gravit.",
+    "volume": "53",
+    "pages": "10",
+    "id": "10.1007/s10714-020-02782-z",
+    "url": "https://arxiv.org/abs/2007.04022v2",
+    "locator": "Section 3, conditions for spherical orbits",
+    "claim": "A double root of the radial potential locates the critical constant-radius orbit.",
+    "caution": "The specific capture follows an independently integrated trajectory with slightly lower angular momentum.",
+    "evidence": "teo"
+  },
+  {
+    "key": "bakun",
+    "type": "journal",
+    "authors": [
+      "Zuzanna Bakun",
+      "Angelika Łukanty",
+      "Anastasiia Untilova",
+      "Adam Cieślik",
+      "Patryk Mach"
+    ],
+    "year": "2025",
+    "title": "Kerr geodesics in horizon-penetrating Kerr coordinates: description in terms of Weierstrass functions",
+    "venue": "Class. Quantum Grav.",
+    "volume": "42",
+    "pages": "015004",
+    "id": "10.1088/1361-6382/ad9797",
+    "url": "https://arxiv.org/abs/2409.03722v2",
+    "locator": "Preprint equations (4)–(5) and Mino parameterization",
+    "claim": "Regular Kerr coordinates and separated geodesic dynamics provide a basis for integration through the outer horizon.",
+    "caution": "The volume is dated 2025. The article appeared online in December 2024. Our code uses numerical integration.",
+    "evidence": "bakun"
+  },
+  {
+    "key": "bozzola",
+    "type": "journal",
+    "authors": [
+      "Gabriele Bozzola",
+      "Chi-kwan Chan",
+      "Vasileios Paschalidis"
+    ],
+    "year": "2023",
+    "title": "Not all spacetime coordinates for general-relativistic ray tracing are created equal",
+    "venue": "Phys. Rev. D",
+    "volume": "108",
+    "pages": "084004",
+    "id": "10.1103/PhysRevD.108.084004",
+    "url": "https://arxiv.org/abs/2310.02321v1",
+    "locator": "Sections II–III, coordinates and ray initialization",
+    "claim": "The choice of coordinates, photon momentum and direction of integration affects numerical ray tracing.",
+    "caution": "This motivates the independent ray checks. It does not validate the project’s step size or radiance model.",
+    "evidence": "bozzola"
+  },
+  {
+    "key": "blackhole",
+    "type": "software",
+    "authors": [
+      "damiavicensramis"
+    ],
+    "year": "2026",
+    "title": "blackhole",
+    "venue": "GitHub, revision f6d2084b7f9ca091a7fc9d46faf6b78c7e86a6d9",
+    "volume": "",
+    "pages": "",
+    "id": "",
+    "url": "https://github.com/damiavicensramis/blackhole/tree/f6d2084b7f9ca091a7fc9d46faf6b78c7e86a6d9",
+    "locator": "bhsim/kerr.py and the MIT license",
+    "claim": "The PyTorch Boyer–Lindquist metric and independent exterior comparison use this exact revision.",
+    "caution": "The local horizon-crossing Hamiltonian, renderer and estimator are separate. The license is retained in the source tree.",
+    "evidence": ""
+  },
+  {
+    "key": "james",
+    "type": "journal",
+    "authors": [
+      "Oliver James",
+      "Eugénie von Tunzelmann",
+      "Paul Franklin",
+      "Kip S. Thorne"
+    ],
+    "year": "2015",
+    "title": "Gravitational lensing by spinning black holes in astrophysics, and in the movie Interstellar",
+    "venue": "Class. Quantum Grav.",
+    "volume": "32",
+    "pages": "065001",
+    "id": "10.1088/0264-9381/32/6/065001",
+    "url": "https://arxiv.org/abs/1502.03808v2",
+    "locator": "Abstract and discussion of ray bundles and multiple images",
+    "claim": "A moving observer requires special attention to lensing and unresolved stellar images.",
+    "caution": "The local implementation approximates pixel footprints and uses supersampling. It does not implement the full bundle equations.",
+    "evidence": "james"
+  },
+  {
+    "key": "wright",
+    "type": "dataset",
+    "authors": [
+      "Ernie Wright"
+    ],
+    "year": "2020",
+    "title": "Deep Star Maps 2020",
+    "venue": "NASA Scientific Visualization Studio, visualization 4851, 9 September",
+    "volume": "",
+    "pages": "",
+    "id": "",
+    "url": "https://science.nasa.gov/svs/deep-star-maps-2020/",
+    "locator": "Galactic map downloads, credits and datasets",
+    "claim": "The Galactic 16K OpenEXR panorama supplies background starlight, with a fixed rotation and local tone mapping.",
+    "caution": "The neural tracker packets are synthetic. Their descriptors do not come from matching stars in this map.",
+    "evidence": ""
+  },
+  {
+    "key": "hu",
+    "type": "journal",
+    "authors": [
+      "Shiyang Hu",
+      "Dan Li",
+      "Chen Deng",
+      "Kejian He",
+      "Guansheng He"
+    ],
+    "year": "2026",
+    "title": "Construction of an analytic multi-component accretion environment and its application to Kerr black hole imaging",
+    "venue": "Eur. Phys. J. C",
+    "volume": "86",
+    "pages": "1361",
+    "id": "10.1140/epjc/s10052-026-16645-5",
+    "url": "https://link.springer.com/article/10.1140/epjc/s10052-026-16645-5",
+    "locator": "Abstract and model description, published 24 November",
+    "claim": "A recent example of an analytic emitting environment for Kerr images.",
+    "caution": "Their thick, multi-component emission model is related work. Our tapered equatorial disk is a simpler separate prescription.",
+    "evidence": ""
+  },
+  {
+    "key": "foort",
+    "type": "preprint",
+    "authors": [
+      "Daniel R. Mayerson",
+      "Seppe J. Staelens",
+      "Fabio Bacchini"
+    ],
+    "year": "2026",
+    "title": "FOORT: Flexible Object-Oriented Ray Tracing",
+    "venue": "arXiv",
+    "volume": "",
+    "pages": "",
+    "id": "2611.15331v1",
+    "url": "https://arxiv.org/abs/2611.15331v1",
+    "locator": "Abstract and feature overview",
+    "claim": "A contemporary general ray tracer supports a variety of metrics and adaptive mesh refinement.",
+    "caution": "The comparisons here used our ray solver and the specified PyTorch reference. No FOORT performance claim is made.",
+    "evidence": "foOrt"
+  },
+  {
+    "key": "song",
+    "type": "preprint",
+    "authors": [
+      "Yu Song",
+      "Hanlin Song",
+      "Yehui Hou",
+      "Li-Fang Li",
+      "Peng Xu",
+      "Ru-Sen Lu"
+    ],
+    "year": "2026",
+    "title": "Accretion Flow and Black Hole Images in Cubic Gravity",
+    "venue": "arXiv",
+    "volume": "",
+    "pages": "",
+    "id": "2612.28556v1",
+    "url": "https://arxiv.org/abs/2612.28556v1",
+    "locator": "Abstract, submitted 17 December",
+    "claim": "An example of recent synthetic imagery with thick, optically thin disks and modified gravity.",
+    "caution": "The simulations reported here assume general relativity and a Kerr metric.",
+    "evidence": ""
+  },
+  {
+    "key": "attention",
+    "type": "conference",
+    "authors": [
+      "Ashish Vaswani",
+      "Noam Shazeer",
+      "Niki Parmar",
+      "Jakob Uszkoreit",
+      "Llion Jones",
+      "Aidan N. Gomez",
+      "Łukasz Kaiser",
+      "Illia Polosukhin"
+    ],
+    "year": "2017",
+    "title": "Attention is All you Need",
+    "venue": "Adv. Neural Inf. Process. Syst.",
+    "volume": "30",
+    "pages": "",
+    "id": "",
+    "url": "https://proceedings.neurips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html",
+    "locator": "Section 3.2, multi-head attention",
+    "claim": "Scaled dot-product attention provides the underlying token interaction.",
+    "caution": "The proceedings BibTeX leaves the page field empty. The record is linked directly.",
+    "evidence": ""
+  },
+  {
+    "key": "vit",
+    "type": "conference",
+    "authors": [
+      "Alexey Dosovitskiy",
+      "Lucas Beyer",
+      "Alexander Kolesnikov",
+      "Dirk Weissenborn",
+      "Xiaohua Zhai",
+      "Thomas Unterthiner",
+      "Mostafa Dehghani",
+      "Matthias Minderer",
+      "Georg Heigold",
+      "Sylvain Gelly",
+      "Jakob Uszkoreit",
+      "Neil Houlsby"
+    ],
+    "year": "2021",
+    "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+    "venue": "9th Int. Conf. on Learning Representations",
+    "volume": "",
+    "pages": "",
+    "id": "",
+    "url": "https://arxiv.org/abs/2010.11929v2",
+    "locator": "ICLR camera-ready version, section 3.1",
+    "claim": "Images can be represented by patch embeddings and processed with a transformer.",
+    "caution": "The onboard model uses a smaller grid, different patch size and a learned readout.",
+    "evidence": "vit"
+  },
+  {
+    "key": "vit5",
+    "type": "preprint",
+    "authors": [
+      "Feng Wang",
+      "Sucheng Ren",
+      "Tiezheng Zhang",
+      "Predrag Neskovic",
+      "Anand Bhattad",
+      "Cihang Xie",
+      "Alan Yuille"
+    ],
+    "year": "2026",
+    "title": "ViT-5: Vision Transformers for The Mid-2020s",
+    "venue": "arXiv",
+    "volume": "",
+    "pages": "",
+    "id": "2602.08071v1",
+    "url": "https://arxiv.org/abs/2602.08071v1",
+    "locator": "Tables 1–4 and design discussion",
+    "claim": "The ViT-5 design informed the normalization, position encodings and register tokens.",
+    "caution": "The probe uses adapted sizes and random initialization. Its weights are trained on synthetic flights.",
+    "evidence": "wang"
+  },
+  {
+    "key": "yang",
+    "type": "preprint",
+    "authors": [
+      "Chaohao Yang",
+      "Jin Hong Moon",
+      "Anand Bhattad"
+    ],
+    "year": "2026",
+    "title": "ConvNets Beat Transformers in Parameter-Matched Looped Vision Models",
+    "venue": "arXiv",
+    "volume": "",
+    "pages": "",
+    "id": "2612.37755v1",
+    "url": "https://arxiv.org/abs/2612.37755v1",
+    "locator": "Table 2 and section 4.1.1 on page 5, plus configuration details in the appendix",
+    "claim": "The transformer comparator uses six blocks with optional repeats of the four middle blocks. At six passes the reported classification scores are 79.50% for middle-only repeats and 73.19% for the whole stack.",
+    "caution": "This paper supplied the candidate schedules. The one-pass decision came from the project’s development flights. ImageNet accuracy is not a flight prediction result.",
+    "evidence": "yang"
+  },
+  {
+    "key": "rope",
+    "type": "journal",
+    "authors": [
+      "Jianlin Su",
+      "Murtadha Ahmed",
+      "Yu Lu",
+      "Shengfeng Pan",
+      "Wen Bo",
+      "Yunfeng Liu"
+    ],
+    "year": "2024",
+    "title": "RoFormer: Enhanced transformer with Rotary Position Embedding",
+    "venue": "Neurocomputing",
+    "volume": "568",
+    "pages": "127063",
+    "id": "10.1016/j.neucom.2023.127063",
+    "url": "https://arxiv.org/abs/2104.09864v5",
+    "locator": "Rotary position embedding construction",
+    "claim": "Rotating query and key pairs encodes relative positions in the temporal attention layers.",
+    "caution": "Author order and spelling follow the journal record, which differs from the preprint.",
+    "evidence": ""
+  },
+  {
+    "key": "periln",
+    "type": "conference",
+    "authors": [
+      "Jeonghoon Kim",
+      "Byeongchan Lee",
+      "Cheonbok Park",
+      "Yeontaek Oh",
+      "Beomjun Kim",
+      "Taehwan Yoo",
+      "Seongjin Shin",
+      "Dongyoon Han",
+      "Jinwoo Shin",
+      "Kang Min Yoo"
+    ],
+    "year": "2025",
+    "title": "Peri-LN: Revisiting Normalization Layer in the Transformer Architecture",
+    "venue": "Proc. 42nd Int. Conf. on Machine Learning (PMLR)",
+    "volume": "267",
+    "pages": "30400–30436",
+    "id": "",
+    "url": "https://proceedings.mlr.press/v267/kim25u.html",
+    "locator": "Abstract and architecture comparison",
+    "claim": "Normalization around sublayers motivates the Peri-LN configuration.",
+    "caution": "Its effect on this regression task needs its own ablation.",
+    "evidence": ""
+  },
+  {
+    "key": "ssim",
+    "type": "journal",
+    "authors": [
+      "Zhou Wang",
+      "Alan C. Bovik",
+      "Hamid R. Sheikh",
+      "Eero P. Simoncelli"
+    ],
+    "year": "2004",
+    "title": "Image quality assessment: from error visibility to structural similarity",
+    "venue": "IEEE Trans. Image Process.",
+    "volume": "13",
+    "pages": "600–612",
+    "id": "10.1109/TIP.2003.819861",
+    "url": "https://ece.uwaterloo.ca/~z70wang/publications/ssim.html",
+    "locator": "Structural similarity equations and local evaluation",
+    "claim": "The image assessment includes a luminance structural-similarity measure.",
+    "caution": "Our implementation uses a 7 by 7 box window. The original article discusses Gaussian weighting.",
+    "evidence": "ssim"
+  },
+  {
+    "key": "schneider",
+    "type": "journal",
+    "authors": [
+      "Stefanie Schneider",
+      "Volker Perlick"
+    ],
+    "year": "2018",
+    "title": "The shadow of a collapsing dark star",
+    "venue": "Gen. Relativ. Gravit.",
+    "volume": "50",
+    "pages": "58",
+    "id": "10.1007/s10714-018-2379-z",
+    "url": "https://arxiv.org/abs/1802.04901v2",
+    "locator": "Radial geodesics and the freely falling observer during the third phase, pp. 16–17 of the preprint",
+    "claim": "For a radially infalling observer in spherical symmetry, the critical light cone has a circular cross section on the sky.",
+    "caution": "We use the exterior black-hole limit for a vacuum check. The model does not simulate a stellar collapse.",
+    "evidence": "schneider"
+  },
+  {
+    "key": "chang",
+    "type": "journal",
+    "authors": [
+      "Zhe Chang",
+      "Qing-Hua Zhu"
+    ],
+    "year": "2020",
+    "title": "Black hole shadow in the view of freely falling observers",
+    "venue": "J. Cosmol. Astropart. Phys.",
+    "volume": "2020",
+    "issue": "06",
+    "pages": "055",
+    "id": "10.1088/1475-7516/2020/06/055",
+    "url": "https://arxiv.org/abs/1911.02190",
+    "locator": "Schwarzschild example, horizon limit and summary of the radial observer results",
+    "claim": "The shadow has an angular radius of about 42 degrees at the horizon for release from rest at infinity.",
+    "caution": "Our radial film starts at a finite distance of 29 M. Its angular radius at the crossing is larger. This check excludes the luminous disk.",
+    "evidence": "chang"
+  },
+  {
+    "key": "maass",
+    "type": "journal",
+    "authors": [
+      "Wolfgang Maass",
+      "Thomas Natschläger",
+      "Henry Markram"
+    ],
+    "year": "2002",
+    "title": "Real-Time Computing Without Stable States: A New Framework for Neural Computation Based on Perturbations",
+    "venue": "Neural Comput.",
+    "volume": "14",
+    "issue": "11",
+    "pages": "2531–2560",
+    "id": "10.1162/089976602760407955",
+    "url": "https://igi-web.tugraz.at/PDF/130.pdf",
+    "locator": "Sections 8–9, pp. 2547–2549, and figure 8, pp. 2550–2551",
+    "claim": "Maass, Natschläger and Markram relate extrageneralization to the inductive bias of the liquid circuit. The discussion of figure 8 illustrates the idea in one experiment.",
+    "caution": "This paper motivates the design. It predates the Liquid State Transformer and does not evaluate its 50 criticality metrics.",
+    "evidence": "maass"
+  },
+  {
+    "key": "edge",
+    "type": "journal",
+    "authors": [
+      "Robert Legenstein",
+      "Wolfgang Maass"
+    ],
+    "year": "2007",
+    "title": "Edge of chaos and prediction of computational performance for neural circuit models",
+    "venue": "Neural Netw.",
+    "volume": "20",
+    "pages": "323–334",
+    "id": "10.1016/j.neunet.2007.04.017",
+    "url": "https://igi-web.tugraz.at/people/maass/PDF/166.pdf",
+    "locator": "Sections 3 and 5, figure 3 and theorem 5.1, pp. 326–328",
+    "claim": "Legenstein and Maass characterise the edge of chaos by the response to a small perturbation under common input. They compare the transition with task performance and bound the capacity of binary linear readouts using state-matrix rank.",
+    "caution": "Their experiments concern neural circuit models. The numerical operating point of the LST requires a separate test.",
+    "evidence": "edge"
+  },
+  {
+    "key": "cybenko",
+    "type": "journal",
+    "authors": [
+      "George Cybenko"
+    ],
+    "year": "1989",
+    "title": "Approximation by superpositions of a sigmoidal function",
+    "venue": "Math. Control Signals Syst.",
+    "volume": "2",
+    "issue": "04",
+    "pages": "303–314",
+    "id": "10.1007/BF02551274",
+    "url": "https://aaclab.mit.edu/material/handouts/universalapproximation-1989.pdf",
+    "locator": "Theorem 2, uniform approximation on the unit cube",
+    "claim": "Finite superpositions using a continuous sigmoidal activation uniformly approximate continuous scalar functions on a compact cube. Finite output vectors can be obtained by combining the coordinate approximations.",
+    "caution": "The theorem concerns the existence of approximants. The finite-horizon and self-connection arguments require separate conditions, given in the Lean supplement.",
+    "evidence": ""
+  },
+  {
+    "key": "werbos",
+    "type": "journal",
+    "authors": [
+      "Paul J. Werbos"
+    ],
+    "year": "1990",
+    "title": "Backpropagation through time: what it does and how to do it",
+    "venue": "Proc. IEEE",
+    "volume": "78",
+    "issue": "10",
+    "pages": "1550–1560",
+    "id": "10.1109/5.58337",
+    "url": "https://gwern.net/doc/ai/nn/rnn/1990-werbos.pdf",
+    "locator": "Ordered derivatives, pp. 1552–1553, and application to time-dependent systems",
+    "claim": "The backward recursion accumulates the contributions of repeated uses of a parameter on a time-unrolled computation.",
+    "caution": "The derivative result assumes a fully unrolled graph and consistent local derivatives. Truncation changes the calculation.",
+    "evidence": ""
+  },
+  {
+    "key": "leabra",
+    "type": "journal",
+    "authors": [
+      "Randall C. O'Reilly"
+    ],
+    "year": "2001",
+    "title": "Generalization in Interactive Networks: The Benefits of Inhibitory Competition and Hebbian Learning",
+    "venue": "Neural Comput.",
+    "volume": "13",
+    "issue": "06",
+    "pages": "1199–1241",
+    "id": "10.1162/08997660152002834",
+    "url": "https://ccnlab.org/papers/OReilly01.pdf",
+    "locator": "Appendix A.4–A.6, pp. 1234–1236, equations A.8, A.9, A.13 and A.14",
+    "claim": "The classic Leabra update combines a bounded activation-product difference with a Hebbian contribution. The quadratic objective in the preprint is a derivation from these equations.",
+    "caution": "Activities for both phases are held constant during each gradient step on the local objective. Later XCAL variants use other equations.",
+    "evidence": ""
+  },
+  {
+    "key": "gonon",
+    "type": "journal",
+    "authors": [
+      "Lukas Gonon",
+      "Juan-Pablo Ortega"
+    ],
+    "year": "2021",
+    "title": "Fading memory echo state networks are universal",
+    "venue": "Neural Netw.",
+    "volume": "138",
+    "pages": "10–13",
+    "id": "10.1016/j.neunet.2021.01.025",
+    "url": "https://arxiv.org/pdf/2010.12047",
+    "locator": "Theorem 2.1, p. 2 of the authors’ manuscript",
+    "claim": "A family of echo state networks with a bounded nonconstant Lipschitz activation can approximate causal time-invariant fading-memory filters on bounded input histories. The approximants have the echo state and fading memory properties.",
+    "caution": "This is a theorem about a family of networks. The shift register in the Lean supplement is an explicit finite-memory construction with a separate readout.",
+    "evidence": ""
+  }
+]

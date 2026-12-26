@@ -1,0 +1,462 @@
+{
+  "file": "CodedMemory.lean",
+  "sha256": "d9836c669510b7aeed650ff1e0246eb0a28b7fe0b5ea5607440b0eef444b2be8",
+  "lean": "Lean (version 4.8.0, x86_64-w64-windows-gnu, commit df668f00e6c0, Release)",
+  "public_theorems": 101,
+  "dependencies": {
+    "CodedMemory.back_ahead": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.ahead_back": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.advance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.part_toggle": [],
+    "CodedMemory.pulse_toggle": [],
+    "CodedMemory.twice": [],
+    "CodedMemory.inverse_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.inverse_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.unique_slot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.same_columns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.advance_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.shift_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.total_eq": [],
+    "CodedMemory.sum_terms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.bank_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.old_answer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.new_contrast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.new_answer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.distinct_words": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.one_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.trajectory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.both_answers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.sliding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.sum_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.mean_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.step_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.nonexpanding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.retained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.exact_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.robust_memory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.radius_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.realizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.extrageneralization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.range96": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.period": [],
+    "CodedMemory.no_short_period": [],
+    "CodedMemory.orbit_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.residue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.address_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.address_forward": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.address_cross": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.units": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "CodedMemory.pairs": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "CodedMemory.advance_row": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.flip_row": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.spatial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.record_constant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.projections": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.readout": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.cue_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Feedback.pulse_difference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Feedback.read_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Feedback.contact_radius": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Feedback.implements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Feedback.equivalent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Feedback.fitted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Feedback.reduced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Feedback.measurements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Feedback.commute": [],
+    "CodedMemory.Feedback.antipodes": [],
+    "CodedMemory.Feedback.first_matters": [
+      "propext"
+    ],
+    "CodedMemory.Feedback.no_finite_suffix": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CodedMemory.Feedback.to_destination": [],
+    "CodedMemory.Feedback.all_streams": [],
+    "CodedMemory.Relay.plateau": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "CodedMemory.Relay.pass": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "CodedMemory.Relay.at_next": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Relay.marker_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Relay.contact_at": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Relay.detect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Relay.per_site": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Relay.accumulate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Relay.next_carrier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Relay.exact_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Relay.steps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Relay.quiet": [],
+    "CodedMemory.Relay.sequence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Relay.transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Relay.endpoint": [],
+    "CodedMemory.Refresh.linear": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "CodedMemory.Refresh.outside": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "CodedMemory.Refresh.on_grid": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "CodedMemory.Refresh.positive": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "CodedMemory.Refresh.negative": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "CodedMemory.Refresh.local_identity": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "CodedMemory.Refresh.reset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Refresh.restored": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Refresh.hidden": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Refresh.lag": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Refresh.score_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Refresh.carrier_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Refresh.correct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Refresh.recovery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Refresh.answers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Refresh.measurements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Refresh.bounded_damage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Refresh.damaged_bank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Refresh.dark": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Refresh.erased": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Refresh.decoded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CodedMemory.Refresh.same_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

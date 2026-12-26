@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Criticality · LST</title><link rel="stylesheet" href="studio.css"></head>
+<body><div class="shell"><header><a class="brand" href="index.html" aria-label="Liquid State Transformer"><svg viewBox="0 0 38 32" aria-hidden="true"><circle cx="19" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="19" cy="16" rx="18" ry="4.5" fill="none" stroke="currentColor" stroke-width="1.45" transform="rotate(-23 19 16)"/><circle cx="27" cy="8" r="2" fill="#ffd291"/></svg>LST <span>Flight Lab</span></a><nav><a href="index.html">Films</a><a href="study.html">Ablations</a><a aria-current="page" href="criticality.html">Criticality</a><a href="controllers.html">Control</a><a href="lorenz.html">Lorenz-96</a><a href="paper.html">Paper</a></nav><a class="projectSource" href="https://github.com/mingusb/LST-v2">GitHub ↗</a></header>
+<main>
+<section class="row intro resp">
+ <div><div class="overline">State diagnostics &nbsp; / &nbsp; 50 measurements</div>
+ <h1>Does the burn-in hold?</h1>
+ <p>Can one value measured after burn-in survive training, new camera views and the model’s own predictions?</p></div>
+ <div class="legend"><a class="textlink" href="controllers.html">See every-frame control trials →</a><a class="textlink" href="controllers.html#zones">Compare ranges and fixed points →</a><a id="export" class="textlink" download>Download 50 measurements ↓</a></div>
+</section>
+<div class="controls bar">
+ <label class="stack"><span>Evaluation</span><select id="stage"></select></label>
+ <label class="stack"><span>Training seed</span><select id="seed"></select></label>
+ <label class="stack"><span>Network</span><select id="variant"></select></label>
+ <label class="stack"><span>Input history</span><select id="mode"><option value="clean">Camera only</option><option value="nav">Instruments + dropout</option><option value="free">12 self-fed steps</option></select></label>
+ <span id="load" role="status">Opening stored measurements…</span>
+</div>
+<section class="panel flow" id="probes">
+ <dl class="readouts">
+  <div><dt>At the exact burn point</dt><dd id="constant" class="water"></dd></div>
+  <div><dt>Unchanged on paired replay</dt><dd id="paired"></dd></div>
+  <div><dt>Within 0.1 scale of burn point</dt><dd id="near" class="amber"></dd></div>
+  <div><dt>Within original pilot bands</dt><dd id="band"></dd></div>
+ </dl>
+ <p id="verdict" aria-live="polite"></p>
+</section>
+<section id="continuity" class="panel flow" hidden>
+ <div class="row resp">
+  <div><h2>One point through every stage</h2><p id="crossCaption"></p></div>
+  <div class="controls">
+   <label class="stack"><span>Flight evaluator</span><select id="evalDevice"></select></label>
+   <label class="stack"><span>Include</span><select id="allStages">
+    <option value="throughout">Training logs + all flights</option>
+    <option value="on_device">Calibration + all flights</option>
+   </select></label>
+  </div>
+ </div>
+ <div id="heat" aria-label="Largest departure from each fixed burn value"></div>
+ <div class="legend" id="heatLegend"></div>
+ <div class="row resp">
+   <span id="heatMetric" class="mono"></span>
+   <span id="heatWorst" class="dim"></span>
+ </div>
+ <div class="phaseStrip" id="heatStage"></div>
+ <p id="crossNote" class="caption"></p>
+</section>
+<div class="controls bar">
+ <label class="stack grow widepick"><span>Raw diagnostic</span><select id="metric"></select></label>
+ <label class="stack"><span>Flight</span><select id="flight"></select></label>
+ <label class="stack"><span>Reference line</span><select id="ref"><option value="point">Post-burn observation</option><option value="pilot">Original pilot goal</option><option value="calMean">Post-burn mean</option></select></label>
+</div>
+<div class="two">
+ <figure class="panel flow">
+  <div class="row resp"><h2>In flight</h2><span class="flag" id="at"></span></div>
+  <div class="legend"><span class="water"><i class="swatch"></i>Deployment</span><span class="indigo"><i class="swatch"></i>After burn</span><span class="amber" id="refKey"></span></div>
+  <canvas class="chart trace" id="curve" data-hover="yes" aria-label="Selected diagnostic at measured forecast targets"></canvas>
+  <input type="range" class="full" aria-label="Choose a sampled exposure" id="sample" min="0" max="11" value="0">
+  <div class="legend mono"><span class="water" id="endVal"></span><span class="indigo" id="burnVal"></span><span id="delta"></span></div>
+  <p id="scene" class="caption"></p>
+ </figure>
+ <figure class="panel flow">
+  <div class="row resp"><h2>Matched development clips</h2><span class="flag" id="control"></span></div>
+  <div class="legend"><span class="indigo"><i class="swatch"></i>After burn</span><span class="amber"><i class="swatch"></i>Supervised</span><span class="water"><i class="swatch"></i>Final</span></div>
+  <canvas class="chart trace" id="phase" data-hover="yes" aria-label="Paired observations of twelve identical development clips after three training stages"></canvas>
+  <input type="range" class="full" aria-label="Choose a development clip" id="clip" min="0" max="11" value="0">
+  <div class="legend mono"><span id="initialVal" class="indigo"></span><span id="teacherVal" class="amber"></span><span id="finalVal" class="water"></span></div>
+  <p>Each position is one nine-exposure clip, replayed at all three checkpoints. Exact overlap means identical paired values. Variation between clips reflects different inputs.</p>
+ </figure>
+</div>
+<div class="content flow">
+ <section class="panel flow">
+  <div class="row resp"><div><h2>Which networks hold their point?</h2><p id="modeTitle"></p></div>
+   <span class="flag">50 diagnostics</span></div>
+  <div class="scroll ledger" tabindex="0" aria-label="Retention across available networks">
+   <table><thead><tr><th>Network</th><th>Paired matches</th><th>At point</th><th>Within 10⁻⁵</th><th>Within 0.1</th><th>Mean error</th><th>To pilot</th><th>Task loss</th></tr></thead><tbody id="compare"></tbody></table>
+  </div>
+  <p>Choose a row to inspect the measurements. Paired matches count diagnostics unchanged by training on the same replay. The next three columns require every sampled value to equal its burn point or stay within the stated number of pilot scales. Mean errors use all measurements and the same scale for every network. Task loss is the separate development score. Lower is better.</p>
+ </section>
+ <section class="panel flow" id="impulse" hidden>
+  <div class="row resp"><div><h2>What happens after a disturbance?</h2><p>Change one frame, then give the two copies identical camera input.</p></div>
+    <label class="stack"><span>Exposure 8</span><select id="disturbance"><option value="one_level">One level of noise</option><option value="different_view">Another camera view</option></select></label>
+  </div>
+  <div class="two">
+   <div class="flow">
+    <div class="legend"><span class="water"><i class="swatch"></i>Median</span><span class="indigo"><i class="swatch"></i>Maximum</span><span>16 flights · logarithmic scale</span></div>
+    <canvas class="chart trace" id="decay" data-hover="yes" aria-label="Median and worst memory perturbation by elapsed exposures"></canvas>
+    <input type="range" class="full" aria-label="Steps after changing one exposure" id="lag" min="0" max="30" value="30">
+    <div id="residual" class="mono"></div>
+   </div>
+   <div class="flow">
+    <p>The curves track the difference in the delayed state and both layers’ key and value caches. A ratio of one means the root mean square difference equals its value immediately after the intervention. The red line marks that level.</p>
+    <p id="noiseLabel"></p><p id="spike"></p>
+    <p class="dim">A constant one-step derivative with a frozen cache does not establish stability of the complete memory. These finite disturbances test specific camera sequences.</p>
+   </div>
+  </div>
+ </section>
+ <details class="panel" id="burnPanel">
+  <summary>During burn-in <span id="burnLabel" class="dim"></span></summary>
+  <p>Each step samples a different training window before its update. Use the matched clips above to measure the effects of training on fixed inputs.</p>
+  <canvas class="chart trace" id="burnCurve" data-hover="yes" aria-label="Raw burn-in observations and pilot goal"></canvas>
+  <div class="legend mono"><span id="burnStep" class="water"></span><span id="goalVal" class="amber"></span></div>
+ </details>
+ <section class="panel flow">
+  <div class="row resp"><div><h2>All 50 diagnostics</h2><p id="scope"></p></div>
+   <div class="controls">
+    <label class="stack"><span>Order</span><select id="sort"><option value="id">Metric number</option><option value="gap">Largest replay change</option><option value="exc">Largest excursion</option><option value="span">Largest spread</option></select></label>
+    <label class="stack"><span>Point tolerance</span><select id="tolerance"><option value="0">Exact</option><option value=".01">0.01 scale</option><option value=".05">0.05 scale</option><option value=".1" selected>0.1 scale</option><option value=".25">0.25 scale</option><option value="1">1 scale</option></select></label>
+   </div>
+  </div>
+  <div class="scroll ledger" tabindex="0" aria-label="Diagnostics table">
+   <table><thead><tr><th>Diagnostic</th><th>Burn point</th><th>In-flight mean</th><th>Minimum</th><th>Maximum</th><th>Replay Δ max</th><th>Within tolerance</th><th>Peak error in scales</th></tr></thead><tbody id="metricRows"></tbody></table>
+  </div>
+  <p>Click a diagnostic for its traces. Replay Δ is the largest absolute difference between paired checkpoints. The last two columns compare each deployed value with its single post-burn point. The tolerance selector changes the table only.</p>
+ </section>
+ <section class="two">
+  <div class="panel flow"><h2>What stays fixed</h2><p id="design"></p><p id="checkpoint" class="dim"></p></div>
+  <div class="panel flow"><h2>What a scale means</h2><p>The pilot recorded 384 observations before the main experiments. A scale is half the width of its 5th–95th percentile band, with a floor of one tenth of the original diagnostic unit. Every training seed uses the same scale.</p>
+   <p>The post-burn point is one actual calibration observation near the center of the 50 measurements. The same value is used for every flight. Metric 43 needs the next observed exposure and can only be scored afterwards.</p></div>
+ </section>
+</div></main><footer><span>Liquid State Transformer &nbsp; / &nbsp; Research preview</span><span>Raw measurements &nbsp; / &nbsp; No smoothing</span></footer></div>
+<script src="chart.js"></script>
+<script src="data/retention/manifest.js"></script>
+<script src="criticality.js"></script>
+</body></html>

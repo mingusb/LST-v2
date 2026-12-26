@@ -1,0 +1,22 @@
+{
+  "file": "StateRank.lean",
+  "sha256": "4b87d2d48ae0817a371bb7348c39be5106a077ee3c00ca4b59aa826a41d848d6",
+  "lean": "Lean (version 4.8.0, x86_64-w64-windows-gnu, commit df668f00e6c0, Release)",
+  "public_theorems": 14,
+  "dependencies": {
+    "StateRank.row_space": [],
+    "StateRank.kernel_space": [],
+    "StateRank.keep_label": [],
+    "StateRank.extend_succ": [],
+    "StateRank.kernel_shatters": [],
+    "StateRank.fit_from_shattering": [],
+    "StateRank.inverse_from_fit": [],
+    "StateRank.fit_from_inverse": [],
+    "StateRank.shatter_from_fit": [],
+    "StateRank.columns_iff": [],
+    "StateRank.distinct": [],
+    "StateRank.rank_iff_vc": [],
+    "StateRank.vc_exact": [],
+    "StateRank.theorem_5_1": []
+  }
+}

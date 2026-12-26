@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Lorenz-96 · LST</title><link rel="stylesheet" href="studio.css"></head>
+<body><div class="shell"><header><a class="brand" href="index.html" aria-label="Liquid State Transformer"><svg viewBox="0 0 38 32" aria-hidden="true"><circle cx="19" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="19" cy="16" rx="18" ry="4.5" fill="none" stroke="currentColor" stroke-width="1.45" transform="rotate(-23 19 16)"/><circle cx="27" cy="8" r="2" fill="#ffd291"/></svg>LST <span>Flight Lab</span></a><nav><a href="index.html">Films</a><a href="study.html">Ablations</a><a href="criticality.html">Criticality</a><a href="controllers.html">Control</a><a aria-current="page" href="lorenz.html">Lorenz-96</a><a href="paper.html">Paper</a></nav><a class="projectSource" href="https://github.com/mingusb/LST-v2">GitHub ↗</a></header>
+<main>
+<section class="intro row">
+ <div><div class="overline">64 sites &nbsp; / &nbsp; 6,000 free steps</div>
+ <h1>When do forecasts separate?</h1>
+ <p>Compare two models from the same initial condition. Every panel follows the same clock.</p></div>
+ <div class="controls">
+  <label class="stack"><span>Training seed</span><select id="seed"></select></label>
+  <label class="stack"><span>Initial condition</span><select id="sample"></select></label>
+  <label class="stack"><span>Trace site</span><select id="site"></select></label>
+ </div>
+</section>
+<div class="flow">
+ <section class="panel flow">
+  <div class="row resp">
+   <div class="controls">
+    <label class="stack"><span class="water">Model A</span><select id="modelA"></select></label>
+    <label class="stack"><span class="amber">Model B</span><select id="modelB"></select></label>
+   </div>
+   <div class="inline" id="zoom">
+    <button class="small" data-end="200">First 200</button>
+    <button class="small" data-end="600">First 600</button>
+    <button class="small" data-end="6000">All 6,000</button>
+   </div>
+  </div>
+  <p id="load" role="status">Opening the forecast arrays…</p>
+  <div class="stategrid" id="maps">
+   <figure class="mapbox"><figcaption><strong>Simulator</strong><span>Reference</span></figcaption><canvas class="map" id="truth" aria-label="Time by site heat map for reference"></canvas></figure>
+   <figure class="mapbox"><figcaption><strong>Difference A − B</strong><span id="scale"></span></figcaption><canvas class="map" id="difference" aria-label="Signed difference between forecasts"></canvas></figure>
+   <figure class="mapbox"><figcaption><strong class="water" id="nameA"></strong><span id="validA"></span></figcaption><canvas class="map" id="a" aria-label="First model time by site heat map"></canvas></figure>
+   <figure class="mapbox"><figcaption><strong class="amber" id="nameB"></strong><span id="validB"></span></figcaption><canvas class="map" id="b" aria-label="Second model time by site heat map"></canvas></figure>
+  </div>
+  <div class="row resp"><p class="dim">Time runs left to right. Rows are sites 1–64. Blue is low, amber is high. Select a point to inspect that site and step.</p>
+   <label class="inline dim"><input type="checkbox" id="showErr">Show model errors</label></div>
+  <div class="inline"><button id="play" class="small">Play</button><input class="grow" type="range" aria-label="Step" id="time" min="1" max="600"><output id="step"></output></div>
+  <dl class="readouts" aria-live="off">
+   <div><dt id="selected">Site</dt><dd id="vT"></dd></div>
+   <div><dt>Model A</dt><dd class="water" id="vA"></dd></div>
+   <div><dt>Model B</dt><dd class="amber" id="vB"></dd></div>
+   <div><dt>Site difference</dt><dd id="vDiff"></dd></div>
+   <div><dt>64-site RMS gap</dt><dd id="gap"></dd></div>
+  </dl>
+ </section>
+ <section class="panel flow">
+  <div class="row resp"><h2>State at the selected site</h2><div class="legend"><span><i class="swatch"></i>Simulator</span><span class="water"><i class="swatch"></i>Model A</span><span class="amber"><i class="swatch"></i>Model B</span></div></div>
+  <canvas class="chart trace" id="sitePlot" aria-label="Site over time"></canvas>
+  <div class="row resp"><h2>Normalized error across all sites</h2><span class="dim">Log scale &nbsp; / &nbsp; dashed line at 0.5</span></div>
+  <canvas class="chart" id="lossPlot" aria-label="Model errors"></canvas>
+  <div class="scroll"><table><thead><tr><th>Entire 6,000-step path</th><th>Valid steps</th><th>Energy ratio</th><th>Last third</th><th>Spatial spectrum L1</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p>A step remains valid until the root mean squared error across sites first exceeds half of the simulator’s standard deviation. Energy and spectrum summarize the distribution after the paths diverge. The two polynomial controls use the same fit for every training seed.</p>
+  <p class="dim">Model inputs end before step 1. The simulation uses F = 8 and Δt = 0.02. The shared color scale spans −8 to 12. Differences have a separate symmetric scale marked on the plot.</p>
+ </section>
+</div>
+</main><footer><span>Liquid State Transformer &nbsp; / &nbsp; Local research build</span><span><a href="data/lorenz/per_path.csv">Per-path results</a></span></footer></div>
+<script src="chart.js"></script>
+<script src="data/lorenz/catalog.js"></script>
+<script src="lorenz.js"></script>
+</body></html>

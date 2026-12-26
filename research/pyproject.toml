@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lrt"
+version = "0.3.0"
+description = "Liquid State Transformer experiments in recurrent memory and criticality control"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.5",
+    "numpy>=1.26",
+    "scipy>=1.12",
+    "matplotlib>=3.8",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+flight = ["cuda-bindings>=12.9,<13", "imageio-ffmpeg>=0.6", "openexr>=3.4", "pillow>=10"]
+paper = ["reportlab>=4.2", "pypdf>=6", "pypdfium2>=5"]
+test = ["pytest>=8"]
+site = ["imageio-ffmpeg>=0.6", "pillow>=10", "playwright>=1.46"]
+
+[tool.setuptools.package-data]
+"lrt.kerr" = ["*.cu"]
+"lrt._vendor.bhsim" = ["LICENSE", "UPSTREAM.md"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

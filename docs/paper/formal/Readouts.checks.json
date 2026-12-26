@@ -1,0 +1,122 @@
+{
+  "file": "Readouts.lean",
+  "sha256": "9f5a5af69a0e6e640d84f8734c0dd2e6cd515b143665fe016a5cd6d1a631459f",
+  "lean": "Lean (version 4.8.0, x86_64-w64-windows-gnu, commit df668f00e6c0, Release)",
+  "public_theorems": 34,
+  "dependencies": {
+    "Readouts.class_transfer": [],
+    "Readouts.forced_iff": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "Readouts.parallel": [],
+    "Readouts.transfer_bound": [],
+    "Readouts.Linear.propagate": [
+      "propext"
+    ],
+    "Readouts.Linear.new_value": [
+      "propext"
+    ],
+    "Readouts.Figure8.novel_protocol": [],
+    "Readouts.Figure8.six_tasks": [],
+    "Readouts.Figure8.combination_unseen": [],
+    "Readouts.Figure8.combination_forced": [],
+    "Readouts.Figure8.same_data_free_head": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "Readouts.Sensitivity.component_along": [],
+    "Readouts.Sensitivity.state_power": [
+      "propext"
+    ],
+    "Readouts.Sensitivity.gap_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Readouts.Sensitivity.distance_along": [
+      "propext"
+    ],
+    "Readouts.Sensitivity.difference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Readouts.Sensitivity.gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Readouts.Sensitivity.gain_unique": [],
+    "Readouts.Sensitivity.critical_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Readouts.Sensitivity.all_times": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Readouts.Sensitivity.grows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Readouts.Sensitivity.weak_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Readouts.Sensitivity.large_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Readouts.Sensitivity.bounded_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Readouts.Sensitivity.decode_state": [
+      "propext"
+    ],
+    "Readouts.Sensitivity.training_fit": [
+      "propext"
+    ],
+    "Readouts.Sensitivity.signal_transfers": [
+      "propext"
+    ],
+    "Readouts.Sensitivity.context_fails": [
+      "propext"
+    ],
+    "Readouts.Sensitivity.context_never_transfers": [
+      "propext"
+    ],
+    "Readouts.Sensitivity.transfer_iff": [
+      "propext"
+    ],
+    "Readouts.Sensitivity.critical_not_sufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Readouts.Sensitivity.critical_not_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Readouts.Sensitivity.signal_retained_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Readouts.Sensitivity.robust_transfer_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

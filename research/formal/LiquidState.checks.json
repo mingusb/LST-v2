@@ -1,0 +1,88 @@
+{
+  "file": "LiquidState.lean",
+  "sha256": "3a7db008abe747060d10ca7ccb6cfb603ddd47f1e558cfd6affb2a4b5885fa11",
+  "lean": "Lean (version 4.8.0, x86_64-w64-windows-gnu, commit df668f00e6c0, Release)",
+  "public_theorems": 26,
+  "dependencies": {
+    "LiquidState.shorten": [
+      "propext"
+    ],
+    "LiquidState.update_eq": [
+      "propext"
+    ],
+    "LiquidState.two_layers": [
+      "propext"
+    ],
+    "LiquidState.caches": [
+      "propext"
+    ],
+    "LiquidState.previous_slot": [
+      "propext"
+    ],
+    "LiquidState.returned_output": [
+      "propext"
+    ],
+    "LiquidState.disabled_slot": [
+      "propext"
+    ],
+    "LiquidState.next_prediction": [
+      "propext"
+    ],
+    "LiquidState.first_observation": [],
+    "LiquidState.tap": [
+      "propext"
+    ],
+    "LiquidState.same_window": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiquidState.one_layer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiquidState.seven_observations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiquidState.prefix_only": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiquidState.causal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiquidState.Angles.antipodes": [],
+    "LiquidState.Angles.no_return_error": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiquidState.Examples.six_not_enough": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiquidState.Examples.indefinite": [
+      "propext"
+    ],
+    "LiquidState.Examples.no_finite_cutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiquidState.Gate.channel": [],
+    "LiquidState.Sensitivity.fixed_partial": [],
+    "LiquidState.Sensitivity.two_updates": [
+      "propext"
+    ],
+    "LiquidState.Sensitivity.constant": [],
+    "LiquidState.Sensitivity.doubling": [],
+    "LiquidState.Sensitivity.same_partial_different_memory": []
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "file": "NeutralDelay.lean",
+  "sha256": "10f49648b664d7619ad75578a0637e7eb8822fcab08c33c428c34fcc1f171307",
+  "lean": "Lean (version 4.8.0, x86_64-w64-windows-gnu, commit df668f00e6c0, Release)",
+  "public_theorems": 25,
+  "dependencies": {
+    "NeutralDelay.positive": [],
+    "NeutralDelay.first_bound": [
+      "propext"
+    ],
+    "NeutralDelay.neutral_upper": [
+      "propext"
+    ],
+    "NeutralDelay.neutral_corner": [
+      "propext"
+    ],
+    "NeutralDelay.boundary": [
+      "propext"
+    ],
+    "NeutralDelay.balance": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "NeutralDelay.decay": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "NeutralDelay.growth": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "NeutralDelay.bounded_register": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "NeutralDelay.cap": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "NeutralDelay.finite_budget": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "NeutralDelay.growing_budget": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "NeutralDelay.forced": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "NeutralDelay.transfer_iff": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "NeutralDelay.iff_critical": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "NeutralDelay.calibrated": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "NeutralDelay.original_gain_required": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "NeutralDelay.first_floor": [
+      "propext"
+    ],
+    "NeutralDelay.low_tick": [
+      "propext"
+    ],
+    "NeutralDelay.high_tick": [
+      "propext"
+    ],
+    "NeutralDelay.low_cycle": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "NeutralDelay.high_cycle": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "NeutralDelay.contracts": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "NeutralDelay.expands": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "NeutralDelay.strict_sides": [
+      "propext"
+    ]
+  }
+}

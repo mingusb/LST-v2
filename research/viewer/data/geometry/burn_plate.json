@@ -1,0 +1,18 @@
+{
+  "origin": {
+    "id": "burn",
+    "frame": 240,
+    "source": "d8a669fcb693c5d479ff6977827adc1f223abe0d3681fc5ca58299d615fd5aae",
+    "index": 239,
+    "version": "phase",
+    "fps": 24.0,
+    "model": "full",
+    "grid": [
+      "input",
+      "native",
+      "actual",
+      "projected"
+    ]
+  },
+  "sha256": "8d9ccf3239689f718600be9b65b3b5cbb05a0edf6bf61f84261ccc49ad58442f"
+}

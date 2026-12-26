@@ -1,0 +1,167 @@
+{
+  "sources": {
+    "results/flight_study/summary.json": "1a038651bb93ff85b4732b294ac4f56a7602d8ee826de3a8bcc320616d5644b9",
+    "results/video/p1/101/full/training.json": "79aca6a05ed1f1ba35ea3a6fd52c51ad86b840baf4e68ae5a10d410dc78764c7",
+    "viewer/data/controllers/confirmation.json": "f122a095aa881097053e4451fc8d37246ead13eb2bd1969f28930d9488a45d1e",
+    "results/controlled_confirm/path_moments/frozen.json": "cba38bc2b6a86c1c9a3b933867713d562ddd39bde5e4a98a957fdb1ccf577a8f",
+    "viewer/data/controllers/fresh.json": "b2ada1fed81ea114c3f8b1a7606813dc95a2dcb1a0b35e50014848f199fd071d",
+    "viewer/data/controllers/twins.json": "ec7794656b277681cbc967e6efd08d06a50a63c074788a03f4da2deb906e01d4",
+    "results/video/p1/101/full/scores/twins.npz": "1e4c11da4e613b1c55777ef8df51d338719dd3bd823ce2a2ceb615e23dbb25db",
+    "results/video/p1/202/full/scores/twins.npz": "5a961c67bdeb9dafe6a2947cfc3c88f35e80e1adc09e818ec36975de69046ae9",
+    "results/video/p1/303/full/scores/twins.npz": "4c5e5f21ee542c1e47c906ebb312d8aa6b6acada8877632e4670d4a09a5d52cc",
+    "results/video/p1/101/no_feedback/scores/twins.npz": "d3307fa9059b3baf4d1e058a6035e4cdcbdc360716d50c99f7c665cd0094b050",
+    "results/video/p1/202/no_feedback/scores/twins.npz": "c29c204cf7da3514b49fe10534b883a77cfdcd43d3fedba558482a011cc4bb66",
+    "results/video/p1/303/no_feedback/scores/twins.npz": "af9aa575aa882457cfcc469e9ea82eaf7b15c86d5053f3fb361011599a1e7c87",
+    "results/video/p1/101/no_settling/scores/twins.npz": "c8001be848b292b6c211c53b6d03af5c0f01b2ae5be3a8a45d91f31b1d87554a",
+    "results/video/p1/202/no_settling/scores/twins.npz": "ccc7f7011a336893d21830386287a4e0592583417db2bd92fced6898334301b6",
+    "results/video/p1/303/no_settling/scores/twins.npz": "328629f5549221545f9e651c72ecfa369474dadae0e28408decc272d72e43131",
+    "results/video/p1/101/no_criticality/scores/twins.npz": "286b72bb411b84e8e3a59c1f1af2ff63ebeeb1a60f18146ed33fefc962b8ac95",
+    "results/video/p1/202/no_criticality/scores/twins.npz": "f3150a3487ab21557eeb6f6f836bf1c985b003e66fa2b5d6405a374bda0792f2",
+    "results/video/p1/303/no_criticality/scores/twins.npz": "c20ac932b49dfce2c7a67348f6cc565162e28c5420eed6aaa55ca9c07edd9454",
+    "results/references.json": "5a2146f3f0f9417b9ad285515c452140e68881b395bf01283b3a7b10b510b20c",
+    "docs/sources.json": "d22caa54dafe63569d60572a51504242381be045071e3734f8ddcf571e852634",
+    "viewer/data/controllers/zones.json": "ca1ca3c6635be4f989f725d52333e9e7c67d86fafab6f3ab420903741c8fffd6",
+    "viewer/data/controllers/centres.json": "2033a0157541067933fb2d33fb1daa87d2e5c31fc6f95051474e15060f05e29f",
+    "viewer/data/controllers/persistence.json": "8b9e5fe260e2784c0950bb5488a244bfad97c0e14f713fcab78adfa100f6db89",
+    "viewer/data/controllers/margins.json": "0336afc9047e66e4b240d4364ebe07eca508e4a95e470721ca95cf4eacd0e56b",
+    "viewer/data/controllers/motion_certificate.json": "cd3eabcf00f30a18047d5ee22a08c1f31f922b594af9ea997820240a19756883",
+    "viewer/data/controllers/coded.json": "128b4dc2c8573a5e70350815c4b4ace0beca29527b4db09a0c6e18026213e698",
+    "scripts/coded_certificate.py": "56152948a52cf4a322d70f756094d08dcc7dc7229292bcd24db2560a4e3c965f",
+    "src/lrt/kerr/clocked.py": "da6ded62786a07dccf4284c84f3880050610d9e353ea90b9595f44368d2dc8a9",
+    "scripts/check_clocked_cuda.py": "fc32d788c9f67cf70a3773d08793d6af545b10965e149ca6feb55dbc7fb26aa5",
+    "src/lrt/clocked.py": "b85d9aff5db88d2ba598a89ac35bd122c9160681e7c8be98a0c4ced6a0232ea8",
+    "src/lrt/criticality.py": "1b1c38828cb67498f3fc62800a418a2022e29f794375cac00b1ef01e967197b2",
+    "src/lrt/generec.py": "469fad672665949e833935cea1caab2b5ad4067451971578266219169ab91992",
+    "src/lrt/config.py": "4b605b86684e8f3cb0ad843937a797816501ef7559b53e0983a46c78d3336e19",
+    "results/video/p1/101/closed_path/retention_dev/report.json": "476c1eb88d631574a6b1053b2e532c71f09bf39dee67805803e18de12b79c658",
+    "results/video/p1/202/closed_path/retention_dev/report.json": "99537c9e87f5eb429d97f84d4a1e7dc8758e15dccc720b32d82443e12cea9b3d",
+    "results/video/p1/303/closed_path/retention_dev/report.json": "5493d00d90212e37b7de149b04b7d40d3818afccfea7620dc6c4d3217490d880",
+    "scripts/window_certificate.py": "373ccfaf6d8c38684c68b8aeaf7e2b255ab4d6d17613d19b7f404f8c9ab2e0d7",
+    "scripts/motion_certificate.py": "6f096332dc9de65f4538eca86917c119258a7c1c4e521ecf5dea30f7df3d2cfa",
+    "src/lrt/kerr/repeatable.py": "853abed2d406dadf2b7a7deb7b096edcc2a71ff83808497e450a1421ecd33516",
+    "formal/Readouts.checks.json": "f30ffab85c436447b6a0c4a58c713c70b4f1de9beb35d69d26cab256183dea32",
+    "formal/Readouts.lean": "9f5a5af69a0e6e640d84f8734c0dd2e6cd515b143665fe016a5cd6d1a631459f",
+    "formal/LiquidState.checks.json": "945ebfcfd8d5b7dc01f5131d2bcd7d4a957e20642fbf67a4b2e2d69759b38444",
+    "formal/LiquidState.lean": "3a7db008abe747060d10ca7ccb6cfb603ddd47f1e558cfd6affb2a4b5885fa11",
+    "formal/Transmission.checks.json": "7a127a69d4c11a8cce2e6c018602e21eac5b4ce7b1375d546888f2f93f5aadbc",
+    "formal/Transmission.lean": "e225ccf4978dbb71630a544540965162ef7d7991336fb130f28a2d77f6b84c05",
+    "formal/CodedMemory.checks.json": "bb8806c0d853479f3962fb59b53354a0e0ada93bc8dcd8907e2faff84ec2689a",
+    "formal/CodedMemory.lean": "d9836c669510b7aeed650ff1e0246eb0a28b7fe0b5ea5607440b0eef444b2be8",
+    "formal/PowerSpectrum.checks.json": "0ee7f9dbaf6fb0a5dd6b573dccea2fc231ad9c92cfa0c409c92936ae1f667f1c",
+    "formal/PowerSpectrum.lean": "3e5990a83b55e82d1269877b206fd62bd08681d3c39d49ae6214e26f8f362754",
+    "formal/NeutralDelay.checks.json": "318d5b684bfc5e62f12cde89759bda61160ac181c73a9eaa460241b35c694bc6",
+    "formal/NeutralDelay.lean": "10f49648b664d7619ad75578a0637e7eb8822fcab08c33c428c34fcc1f171307",
+    "formal/Bearing.checks.json": "247d3f4b2634fda9403a21cb60a8a3d4afaa61dab912b7490e5d197aa9ffee3c",
+    "formal/Bearing.lean": "5f670a72c1b0c52aae63b6d353847eb077d4be4d3b1364a47ca7e82b72168362",
+    "formal/Motion.checks.json": "ae83ae42cf7bc13c88140025d5d49a27a0ed05e7152701dabe014bbebef31554",
+    "formal/Motion.lean": "178ed9c7d28ea9829d12d83b80d729ecff90585409174d39e71124561f283155",
+    "formal/Alignment.checks.json": "be201fe63847bd17eda3d50aed046ff509a13122a97b99212c8d94cf0ab52b08",
+    "formal/Alignment.lean": "020d20bc54a496df3fda4d4b5e3fabc476fb26cbc8df06127e15d9687970cfc2",
+    "formal/Maintenance.checks.json": "8f894578a10a91eca0933b216917f15b8941ddcdc0b91dbb1d468cc15dbd848b",
+    "formal/Maintenance.lean": "6b71e357bfed7c6447eb7bbb21db1bf5a9b398990befc08c0bcda2879f079ab9",
+    "formal/StateRank.checks.json": "9419570b865f9d4af4b8c18a4f359706951b4047e00d8341b7eaeead449c7290",
+    "formal/StateRank.lean": "4b87d2d48ae0817a371bb7348c39be5106a077ee3c00ca4b59aa826a41d848d6",
+    "formal/HiddenFeedback.checks.json": "48904e669f1fbd49dcc7e0ac9168e978fe1f41ecea8794feb69d01e5d1ddded1",
+    "formal/HiddenFeedback.lean": "03122deba654a6c4347e369585cdb2aaeeeb2487d4cba7d62f45ec1353fcf6ff",
+    "results/illustrations/lst_state.npz": "bf039f658743204acd02d0c6daade40fc4b8aaead262a6bfeb7af83b27420afc",
+    "viewer/data/geometry/lst_trace.js": "e8989d714ca38a01620808c60063b02de03a6ca783b45b025f257ad55661b1e5",
+    "viewer/data/geometry/lst_vision.svg": "3d6cf049fb4188b5eab97b1e599b5ca30f05fb1e2b672d92578290b6948a1ec9",
+    "viewer/data/geometry/lst_state.svg": "c659d6b15785754153df7a388a75735150b937c406adcc6cb657e9f42d01744e",
+    "viewer/data/geometry/lst_memory.svg": "309640a23ba4ddf8567a270034695e5d7a00b7c232a17a92f1d63c89bfe876c6"
+  },
+  "layout": [
+    {
+      "page": 1,
+      "width": 595.28,
+      "height": 841.89,
+      "words": 453
+    },
+    {
+      "page": 2,
+      "width": 595.28,
+      "height": 841.89,
+      "words": 526
+    },
+    {
+      "page": 3,
+      "width": 595.28,
+      "height": 841.89,
+      "words": 503
+    },
+    {
+      "page": 4,
+      "width": 595.28,
+      "height": 841.89,
+      "words": 302
+    },
+    {
+      "page": 5,
+      "width": 595.28,
+      "height": 841.89,
+      "words": 383
+    },
+    {
+      "page": 6,
+      "width": 595.28,
+      "height": 841.89,
+      "words": 477
+    },
+    {
+      "page": 7,
+      "width": 595.28,
+      "height": 841.89,
+      "words": 442
+    },
+    {
+      "page": 8,
+      "width": 595.28,
+      "height": 841.89,
+      "words": 368
+    },
+    {
+      "page": 9,
+      "width": 595.28,
+      "height": 841.89,
+      "words": 492
+    },
+    {
+      "page": 10,
+      "width": 595.28,
+      "height": 841.89,
+      "words": 443
+    },
+    {
+      "page": 11,
+      "width": 595.28,
+      "height": 841.89,
+      "words": 364
+    }
+  ],
+  "conditions": [
+    "full",
+    "original_targets",
+    "no_criticality",
+    "no_feedback",
+    "no_settling",
+    "fixed_core",
+    "fixed_warm",
+    "fixed_center",
+    "fixed_balanced",
+    "fixed_regulated",
+    "lagged",
+    "fixed_lagged",
+    "closed_regulated",
+    "fixed_marginal",
+    "closed_marginal",
+    "fixed_path",
+    "closed_path",
+    "tangent",
+    "fixed_tangent",
+    "closed_tangent",
+    "closed_lagged"
+  ],
+  "references": 19,
+  "controlled": [
+    "path_moments"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "file": "Alignment.lean",
+  "sha256": "020d20bc54a496df3fda4d4b5e3fabc476fb26cbc8df06127e15d9687970cfc2",
+  "lean": "Lean (version 4.8.0, x86_64-w64-windows-gnu, commit df668f00e6c0, Release)",
+  "public_theorems": 7,
+  "dependencies": {
+    "Alignment.Geometry.cauchy": [],
+    "Alignment.Geometry.exchange": [],
+    "Alignment.Geometry.turn_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Alignment.Geometry.step_bound": [],
+    "Alignment.Geometry.positive_only": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Alignment.bands": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Alignment.recorded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

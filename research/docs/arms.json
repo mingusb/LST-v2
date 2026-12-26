@@ -1,0 +1,222 @@
+{
+  "full": [
+    "Full LST",
+    "All components",
+    "Initial criticality burn and periodic regularization. All weights can learn."
+  ],
+  "original_targets": [
+    "Original targets",
+    "Calibration",
+    "Use the original 50 scalar objectives during burn and task training."
+  ],
+  "point_targets": [
+    "Pilot point",
+    "Calibration",
+    "Use the empirical center with the original quadratic penalty and scales."
+  ],
+  "bands_burn": [
+    "Pilot burn only",
+    "Calibration",
+    "Use the pilot profile for burn and the original loss during task updates."
+  ],
+  "no_criticality": [
+    "No criticality",
+    "Calibration",
+    "Omit the initial burn and the criticality regularizer. Keep settling."
+  ],
+  "no_burn": [
+    "No initial burn",
+    "Calibration",
+    "Start supervised training immediately, retaining the regularizer."
+  ],
+  "no_anchor": [
+    "No later penalty",
+    "Calibration",
+    "Keep the pilot burn and omit subsequent criticality gradients."
+  ],
+  "strong_anchor": [
+    "Stronger penalty",
+    "Calibration",
+    "Increase the gradient fraction from 0.02 to 0.12 and update every 16 steps."
+  ],
+  "no_feedback": [
+    "No feedback",
+    "Memory",
+    "Remove delayed feedback and the settling path that depends on it. Keep a four-token attention window."
+  ],
+  "no_settling": [
+    "No settling",
+    "Memory",
+    "Retain delayed feedback and inhibition. Omit the GeneRec plus phase."
+  ],
+  "no_inhibition": [
+    "No inhibition",
+    "Memory",
+    "Remove pooled divisive inhibition from the temporal blocks."
+  ],
+  "no_recurrence_plain": [
+    "Short attention only",
+    "Memory",
+    "Remove feedback, settling and the criticality loss. Retain four-token attention."
+  ],
+  "no_history": [
+    "Feedback only",
+    "Memory",
+    "Limit each attention layer to its current token. The delayed feedback vector persists."
+  ],
+  "long_attention": [
+    "64-token attention",
+    "Memory",
+    "Remove delayed feedback and settling. Expand the temporal attention window to 64."
+  ],
+  "one_frame": [
+    "Single exposure",
+    "Memory",
+    "No delayed feedback, attention history, settling or criticality regularization."
+  ],
+  "no_catalog": [
+    "No catalogue",
+    "Inputs",
+    "Suppress the intermittent star-tracker bearing while retaining gyro measurements."
+  ],
+  "patch_mlp": [
+    "Independent patches",
+    "Vision",
+    "Replace spatial attention with independent gated patch transforms."
+  ],
+  "no_transport": [
+    "No image transport",
+    "Vision",
+    "Generate the entire next RGB grid from the direct readout."
+  ],
+  "no_lift": [
+    "No feature expansion",
+    "Vision",
+    "Pass raw patches to the spatial encoder without quadratic or Fourier features."
+  ],
+  "no_fourier": [
+    "No Fourier features",
+    "Vision",
+    "Keep the quadratic patch terms and zero the Fourier basis."
+  ],
+  "no_quadratics": [
+    "No quadratic features",
+    "Vision",
+    "Keep Fourier features and zero the color products."
+  ],
+  "pre_ln": [
+    "Pre-LN",
+    "Backbone",
+    "Use pre-layer normalization without normalization after each temporal sublayer."
+  ],
+  "no_rope": [
+    "No temporal RoPE",
+    "Backbone",
+    "Remove rotary encoding from the two temporal attention blocks."
+  ],
+  "no_event": [
+    "No crossing loss",
+    "Training",
+    "Remove horizon-specific error terms. Keep the terminal sampling rule."
+  ],
+  "no_student": [
+    "No self-fed training",
+    "Training",
+    "Spend the same 3,640 updates on supervised windows with observed inputs."
+  ],
+  "fixed_core": [
+    "Lock after first burn",
+    "Maintenance",
+    "Freeze the recurrent network and original pose projection immediately after the initial burn. Train three readouts."
+  ],
+  "fixed_warm": [
+    "Lock after warm burn",
+    "Maintenance",
+    "Start from the trained full model. Recalibrate to the pilot bands and train only independent readouts."
+  ],
+  "fixed_center": [
+    "Lock on pilot center",
+    "Maintenance",
+    "Start from the trained full model. Recalibrate to a single pilot vector and train only independent readouts."
+  ],
+  "fixed_balanced": [
+    "Task-aware burn",
+    "Maintenance",
+    "Pretrain, interleave supervised updates with causal point calibration, then freeze the core."
+  ],
+  "fixed_regulated": [
+    "Controlled feedback",
+    "Maintenance",
+    "Add three controls on actual gate, innovation and residual magnitudes during a task-aware final burn."
+  ],
+  "lagged": [
+    "Delayed content",
+    "Structure",
+    "Keep an immediate linear path and retrieve nonlinear content with a one-exposure delay."
+  ],
+  "fixed_lagged": [
+    "Delayed content + lock",
+    "Structure",
+    "Start with the trained delayed-content model. Recalibrate and freeze its dynamics."
+  ],
+  "closed_warm": [
+    "Warm burn · RGB locked",
+    "Maintenance",
+    "From the warm burn checkpoint, also fix the entire image feedback path. Only the pose residual is trained."
+  ],
+  "closed_center": [
+    "Pilot center · RGB locked",
+    "Maintenance",
+    "Fix the full RGB loop at the point-target burn checkpoint. Fit only the pose residual."
+  ],
+  "closed_balanced": [
+    "Task-aware · RGB locked",
+    "Maintenance",
+    "Fix the entire RGB loop after a task-aware burn. Train only the pose residual."
+  ],
+  "closed_regulated": [
+    "Controlled · RGB locked",
+    "Maintenance",
+    "Maintain three actual update magnitudes. Freeze the self-fed image path and train only the pose residual."
+  ],
+  "fixed_marginal": [
+    "Calibrated attention",
+    "Structure",
+    "Set each layer’s mean attention across heads to the original observed lag distribution. Fit the readouts after a supervised final burn."
+  ],
+  "closed_marginal": [
+    "Calibrated attention · RGB locked",
+    "Structure",
+    "Retain adaptive heads at a fixed mean allocation. Lock the entire image path after burn and train the pose residual."
+  ],
+  "fixed_path": [
+    "Every-window calibration",
+    "Structure",
+    "Add a point penalty for 20 state and attention quantities on every eight-exposure training history in the calibrated-attention burn."
+  ],
+  "closed_path": [
+    "Every window · RGB locked",
+    "Structure",
+    "Freeze the full image path at the end of every-window calibration. Train only the residual pose head."
+  ],
+  "tangent": [
+    "Pilot derivatives",
+    "Structure",
+    "Initialize the delayed model’s three linear paths from one measured calibration transition. Freeze their weights and gain while learning visual and memory content."
+  ],
+  "fixed_tangent": [
+    "Pilot derivatives + lock",
+    "Structure",
+    "Use every-window calibration with frozen pilot derivatives and mean attention. Lock the dynamics and fit external readouts."
+  ],
+  "closed_tangent": [
+    "Pilot derivatives · RGB locked",
+    "Structure",
+    "Freeze the feedback path after final calibration with fixed pilot derivatives. Fit only the independent pose residual."
+  ],
+  "closed_lagged": [
+    "Delayed · RGB locked",
+    "Structure",
+    "Use the delayed-content variant with all feedback paths frozen at the final burn. Train only the pose residual."
+  ]
+}

@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Explore the Liquid State Transformer's memory bound, criticality, readouts and Lean proofs.">
+  <title>Memory and criticality · LST Flight Lab</title>
+  <link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="proofs.css">
+</head>
+<body><div class="shell">
+<header><a class="brand" href="index.html" aria-label="Liquid State Transformer"><svg viewBox="0 0 38 32" aria-hidden="true"><circle cx="19" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="19" cy="16" rx="18" ry="4.5" fill="none" stroke="currentColor" stroke-width="1.45" transform="rotate(-23 19 16)"/><circle cx="27" cy="8" r="2" fill="#ffd291"/></svg>LST <span>Flight Lab</span></a><nav><a href="index.html">Films</a><a href="study.html">Ablations</a><a href="criticality.html">Criticality</a><a href="controllers.html">Control</a><a href="lorenz.html">Lorenz-96</a><a href="paper.html">Paper</a></nav><a class="projectSource" href="https://github.com/mingusb/LST-v2">GitHub ↗</a></header>
+<main id="proofs">
+  <div class="mast">
+    <div><div class="overline">Liquid State Transformer &nbsp; / &nbsp; Formal results</div>
+      <h1>Which differences survive?</h1>
+      <p>A memory can preserve an old signal perfectly and still give the wrong answer. Follow one example, then inspect the assumptions and Lean proofs behind the preprint.</p>
+    </div>
+    <div class="proofIndex">
+      <a href="#recall">01 &nbsp; Try the recurrence</a>
+      <a href="#architecture">02 &nbsp; Trace a prediction</a>
+      <a href="#maintenance">03 &nbsp; Test a target</a>
+      <a href="#signal">04 &nbsp; Protect a signal</a>
+      <a href="#bearings">05 &nbsp; Test the readouts</a>
+      <a href="#clocked">06 &nbsp; Explore 96 channels</a>
+      <a href="#library">07 &nbsp; Read the proofs</a>
+    </div>
+  </div>
+  <section id="recall">
+    <div class="overline">01 &nbsp; / &nbsp; An exact example</div>
+    <h2>Can a critical system forget the answer?</h2>
+    <p>Two bits arrive together. The task is to remember the first one, <i>x</i>. In the training examples, the second bit <i>z</i> always agrees with it. Each step keeps one coordinate, multiplies it by the chosen gain and discards the other. No new evidence arrives.</p>
+    <div class="proofLab">
+      <div class="knobs">
+        <fieldset><legend>Retained coordinate</legend>
+          <div><button type="button" data-axis="0" aria-pressed="true">Signal x</button><button type="button" data-axis="1" aria-pressed="false">Context z</button></div>
+        </fieldset>
+        <fieldset><legend>Gain per step</legend>
+          <div><button type="button" data-gain="0.5" aria-pressed="false">½</button><button type="button" data-gain="1" aria-pressed="true">1</button><button type="button" data-gain="2" aria-pressed="false">2</button></div>
+        </fieldset>
+        <label class="delay"><span>Delay &nbsp; <output for="recallDelay" id="delayText">8 steps</output></span>
+          <input id="recallDelay" type="range" min="1" max="24" value="8" step="1">
+        </label>
+      </div>
+      <div class="pair">
+        <div class="dyn">
+          <h3>Separation over time</h3>
+          <p>One bit changes, the other stays fixed.</p>
+          <svg viewBox="0 0 436 242" role="img" aria-labelledby="dynTitle dynText" id="dynPlot">
+            <title id="dynTitle">Propagation of a unit change</title>
+            <desc id="dynText">The task signal persists.</desc>
+            <g class="axes"><path d="M64 18V204H410M64 111H410M64 65H410M64 157H410" fill="none"/>
+              <path d="M150.5 18V204M237 18V204M323.5 18V204M410 18V204"/>
+              <text x="52" y="23">2²⁴</text><text x="52" y="70">2¹²</text><text x="52" y="116">1</text>
+              <text x="52" y="162">2⁻¹²</text><text x="52" y="209">2⁻²⁴</text>
+              <g class="ticks"><text x="64" y="228">0</text><text x="150.5" y="228">6</text>
+                <text x="237" y="228">12</text><text x="323.5" y="228">18</text><text x="410" y="228">24</text></g>
+            </g>
+            <path d="M64 111H410" id="dynFull"/>
+            <path d="M64 111H410" id="dynSignal"/>
+            <path d="M179 18V204" id="dynGuide"/>
+            <circle cx="179" cy="111" r="5" id="dynDot"/>
+          </svg>
+          <div class="plotKeys"><span>Largest gain <b id="largestGain">1</b></span><span>Task signal <b id="taskGain">1</b></span></div>
+          <p class="tiny">Steps on the horizontal axis. Separation is logarithmic. A zero signal falls off the scale.</p>
+        </div>
+        <div class="tracePane">
+          <h3>Which answers follow?</h3>
+          <p>The head predicts 1 when the stored value is positive.</p>
+          <div class="scroll">
+            <table><thead><tr><th>Input (x,z)</th><th>State*</th><th>Target</th><th>Answer</th></tr></thead>
+              <tbody id="recallBody"></tbody></table>
+          </div>
+          <p class="tiny">*Value on the retained coordinate. The other is zero. The two mismatched pairs are unseen.</p>
+        </div>
+      </div>
+      <div class="verdict" aria-live="polite"><b id="caseTitle"></b><p id="caseText"></p></div>
+    </div>
+    <p>In this family, the task signal stays bounded above and away from zero at every delay exactly when the network retains <i>x</i> and the gain equals one. A contracting signal can still be classified in exact arithmetic. A fixed measurement error can eventually obscure it.</p>
+    <p>Maass, Natschläger and Markram describe how the circuit’s intrinsic bias contributes to extrageneralization in <a href="https://igi-web.tugraz.at/PDF/130.pdf#page=19">sections 8 and 9</a>. The example above tests one explicit form of that bias, the information available to every fitting head. <a href="https://igi-web.tugraz.at/people/maass/PDF/166.pdf#page=4">Legenstein and Maass</a> estimate the critical boundary from small perturbations under common input. A zero growth rate alone cannot specify which information survives.</p>
+    <a class="textlink" data-theorem="Readouts.Sensitivity.robust_transfer_iff" href="#library">Read the two directions in Lean →</a>
+  </section>
+  <section id="architecture">
+    <div class="overline">02 &nbsp; / &nbsp; Streaming inference</div>
+    <h2>Seven observations, or a longer memory?</h2>
+    <p>Both temporal layers use the present position and three previous positions. For a query at time <i>t</i>, the oldest value used by layer 2 is the output of layer 1 at <i>t</i> − 3. That output can depend on input at <i>t</i> − 6.</p>
+    <div class="window" role="img" aria-label="Layer two uses the current position and three preceding positions. The four first-layer windows collectively span seven inputs.">
+      <span>Observation</span><b>t−6</b><b>t−5</b><b>t−4</b><b>t−3</b><b>t−2</b><b>t−1</b><b>t</b>
+      <span>Layer 1 at t−3</span><i style="grid-column:2/6"></i>
+      <span>Layer 1 at t−2</span><i style="grid-column:3/7"></i>
+      <span>Layer 1 at t−1</span><i style="grid-column:4/8"></i>
+      <span>Layer 1 at t</span><i style="grid-column:5/9"></i>
+      <span>Layer 2 at t</span><i class="bracket" style="grid-column:2/9">7 inputs</i>
+    </div>
+    <p>With the tap disabled, identical inputs over these seven positions force the same prediction. For opposite directions on a circle, a common answer produces a mean error of exactly 90°. The measured LST uses the previous upper-layer output to carry information beyond this window.</p>
+    <div class="pLinks"><a data-theorem="LiquidState.seven_observations" href="#library">Inspect the bound →</a><a href="paper.html#patchLab">Follow a patch →</a><a href="study.html">See the paired experiment →</a></div>
+  </section>
+  <section id="maintenance">
+    <div class="overline">03 &nbsp; / &nbsp; Calibration</div>
+    <h2>Would a different fixed point help?</h2>
+    <p>For any stored trace, even the best constant must miss one endpoint by at least half the difference between the highest and lowest readings. The midpoint attains that bound. On 96 camera sequences, switching the reference alone could recover none of the remaining 12 metrics.</p>
+    <div class="bound"><span>Best possible worst error</span><strong>(maximum − minimum) / 2</strong></div>
+    <p>Keeping subsequent inputs in range is a control problem. A guarantee requires a set of states from which the controller can always choose a correction that satisfies every selected constraint and returns the system to the set. That correction must be chosen before the outcome is revealed.</p>
+    <p>There is also a way to design the targets together. The lengths of two successive displacements and their angle determine the change in velocity. For each fitted model we can choose a compatible value for that change while keeping its energy, variance and turning targets. Each new step still has a choice of directions.</p>
+    <div class="pLinks"><a data-theorem="Motion.two_windows" href="#library">Check the three fits →</a><a data-theorem="Motion.Continuation.any_stream" href="#library">Construct a continuation →</a><a href="data/controllers/motion_certificate.json" download>Numerical bounds ↓</a></div>
+    <h3 id="rolling">What changes when the window moves?</h3>
+    <p>Each new state replaces one of the eight in the window. That changes the mean we use to measure the distances of the other seven. A choice of targets that works for two steps can fail on a longer sequence.</p>
+    <p>We tested seven measurements together. For each of the three fits we can keep five targets and change two within the calibration ranges. We can then keep all seven at their chosen values for as many steps as we like in the equations. Changing only one fails within eight steps. This is a calculation on hidden states. Testing the new targets on the camera model is a separate experiment.</p>
+    <details class="metricSheet"><summary>Which values would we change?</summary>
+      <p>Keep the turning angle, step energy, variance error, lag correlation ratio and squared alignment. Change the ratio of the last two distances from the window mean (25) and the relative change in velocity (30).</p>
+      <div class="scroll"><table><thead><tr><th scope="col">Fit</th><th scope="col">Ratio, old → new</th><th scope="col">Velocity change, old → new</th></tr></thead>
+      <tbody><tr><th scope="row">101</th><td>1.3698 → 1.3305</td><td>0.5083 → 0.5030</td></tr>
+      <tr><th scope="row">202</th><td>1.3014 → 1.3702</td><td>0.6490 → 0.5612</td></tr>
+      <tr><th scope="row">303</th><td>1.2656 → 1.3573</td><td>0.6048 → 0.5503</td></tr></tbody></table></div>
+      <p>The proof guide also gives the alternative that keeps the velocity change and selects a new turning angle. A separate rational arithmetic check verifies both choices.</p>
+      <a href="data/geometry/LST_proofs.zip" download>Proof guide and Lean files ↓</a>
+    </details>
+    <p>One measurement discards the sign of the alignment between the drive and the previous state. The length of the hidden step can restore it. Within the ranges recorded in the mixed cohorts, a drive that meets both alignment targets must have a positive inner product with the previous state. <a data-theorem="Alignment.recorded" href="#library">See the sign bound →</a></p>
+    <div class="pLinks"><a href="controllers.html#zones">Inspect the 50 measurements →</a><a data-theorem="Maintenance.Control.invariant_iff" href="#library">Inspect the guarantee →</a></div>
+  </section>
+  <section id="signal">
+    <div class="overline">04 &nbsp; / &nbsp; A controller with a proof</div>
+    <h2>Keep the answer. Read the next bit.</h2>
+    <p>Two numbers store a memory and a changing input. Their sum identifies the answer. Their difference has magnitude four, and its sign records the latest bit. Change the bit to see how one correction updates both numbers. Then increase the error allowed at the readout.</p>
+    <div class="proofLab">
+      <div class="knobs">
+        <fieldset><legend>Next bit</legend>
+          <div><button type="button" data-packet="0" aria-pressed="false">0</button><button type="button" data-packet="1" aria-pressed="true">1</button></div>
+        </fieldset>
+        <label class="delay"><span>Readout error &nbsp; <output for="noiseRadius" id="noiseText">±5</output></span>
+          <input id="noiseRadius" type="range" min="0" max="8" value="5" step="1">
+        </label>
+      </div>
+      <div class="pair">
+        <div class="tracePane">
+          <h3>One update</h3>
+          <p>Exchange the output and cache values. Add <i>a</i> to the first, subtract it from the second.</p>
+          <div class="sheetScroll"><table aria-label="Updates for both possible memories">
+            <thead><tr><th>Before</th><th>Action <i>a</i></th><th>After</th><th>Sum</th></tr></thead>
+            <tbody id="registers"></tbody>
+          </table></div>
+          <p id="registerText"></p>
+        </div>
+        <div class="dyn">
+          <h3>Possible readings</h3>
+          <p>The centres stay twelve units apart at every delay.</p>
+          <svg id="marginPlot" viewBox="0 0 420 152" role="img" aria-labelledby="marginTitle marginDesc">
+            <title id="marginTitle">Reading intervals around minus six and plus six</title>
+            <desc id="marginDesc"></desc>
+            <path d="M14 112H406M126 106v12M294 106v12" stroke="#465970" fill="none"/>
+            <path d="M210 12V118" stroke="#adbed5" stroke-dasharray="3 4"/>
+            <rect id="minusBand" y="16" height="30" rx="3" fill="#ffca87" opacity=".47"/>
+            <rect id="plusBand" y="66" height="30" rx="3" fill="#78dcd6" opacity=".47"/>
+            <circle cx="126" cy="31" r="5" fill="#ffca87"/>
+            <circle cx="294" cy="81" r="5" fill="#78dcd6"/>
+            <g fill="#cfdeef" text-anchor="middle"><text x="126" y="139">−6</text><text x="210" y="139">0</text><text x="294" y="139">+6</text></g>
+          </svg>
+          <div class="plotKeys"><span>Answer 0 <b id="minusText"></b></span><span>Answer 1 <b id="plusText"></b></span></div>
+        </div>
+      </div>
+      <div class="verdict" aria-live="polite"><strong id="marginVerdict"></strong><p id="marginAdvice"></p></div>
+    </div>
+    <p>The two numbers form a mathematical example. For the trained transformer the corresponding proof needs a task feature that survives feedback, including changes in both attention caches. The measured criticality values alone do not supply that feature.</p>
+    <div class="pLinks"><a data-theorem="Transmission.Registers.answers" href="#library">See the controller proof →</a><a data-theorem="Transmission.Signal.neutral" href="#library">Inspect the gain bound →</a><a data-theorem="Transmission.Signal.robust_transfer" href="#library">Check the general error bound →</a></div>
+  </section>
+  <section id="bearings">
+    <div class="overline">05 &nbsp; / &nbsp; A test on the saved LST</div>
+    <h2>How much error can the memory tolerate?</h2>
+    <p>Two probes have opposite bearings. The last eight inputs are identical, so the model needs older information to tell them apart. A pair passes if both predictions are closer to their own targets than to the opposite targets. Move the slider to allow an additional error in either direction for each prediction.</p>
+    <div class="proofLab">
+      <div class="knobs">
+        <label class="delay"><span>Added error &nbsp; <output for="bearingMargin" id="bearingRadius">±0°</output></span>
+          <input id="bearingMargin" type="range" min="0" max="90" value="0" step="1">
+        </label>
+        <div class="plotKeys" aria-live="polite"><span>Post-burn <b id="earlyPairs"></b></span><span>History <b id="fittedPairs"></b></span></div>
+      </div>
+      <div class="pair">
+        <div class="tracePane">
+          <h3>Pairs that pass every time</h3>
+          <p>Each pair has to pass before the tracker returns and nine steps later in all three fits.</p>
+          <svg id="pairedCurve" viewBox="0 0 392 232" role="img" aria-label="Number of pairs out of 64 that tolerate the selected error for each readout">
+            <g stroke="#354558" stroke-width="1" fill="none"><path d="M36 20H376 M36 64H376 M36 108H376 M36 152H376 M36 196H376"/></g>
+            <g fill="#b8c6d7" text-anchor="end"><text x="28" y="25">64</text><text x="28" y="69">48</text><text x="28" y="113">32</text><text x="28" y="157">16</text><text x="28" y="201">0</text></g>
+            <g fill="#b8c6d7" text-anchor="middle"><text x="36" y="220">0°</text><text x="149.33" y="220">30°</text><text x="262.67" y="220">60°</text><text x="376" y="220">90°</text></g>
+            <path id="earlyCurve" fill="none" stroke="var(--gold)" stroke-width="2.3" stroke-dasharray="5 2"/>
+            <path id="fittedCurve" fill="none" stroke="var(--cyan)" stroke-width="2.3"/>
+            <path id="bearingGuide" stroke="#f1f4fa" opacity=".75"/>
+            <circle id="earlyDot" r="6" stroke="var(--gold)" stroke-width="2" fill="#101824"/><circle id="fittedDot" r="3.8" fill="var(--cyan)"/>
+          </svg>
+        </div>
+        <div class="tracePane">
+          <h3>Where the readouts disagree</h3>
+          <p>Here each fit and time counts separately. These are 384 comparisons of the same 64 pairs.</p>
+          <table><thead><tr><th scope="col">Post-burn</th><th scope="col">History fails</th><th scope="col">History passes</th></tr></thead>
+            <tbody><tr><th scope="row">Fails</th><td id="cell0"></td><td class="right" id="cell2"></td></tr>
+              <tr><th scope="row">Passes</th><td class="wrong" id="cell1"></td><td id="cell3"></td></tr></tbody>
+          </table>
+          <p id="mistakes" aria-live="polite"></p>
+          <p class="tiny">The two heads shared all 768,000 criticality measurements. The slider tests errors at the output only. A tie fails.</p>
+        </div>
+      </div>
+      <div class="verdict"><strong id="exampleTitle"></strong><p id="exampleResult"></p></div>
+      <div class="pLinks"><a href="controllers.html?readout=burn_command#memory">View post-burn compass →</a><a href="controllers.html?readout=control#memory">View history compass →</a></div>
+    </div>
+    <p>The larger of the two angular errors plus the allowed error must be strictly below 90°. The calculation uses a grid of 0.001°. At zero added error every decision agrees with the original recorded angles. The example was chosen after examining the results, favouring a high number of steady metrics and clear decisions.</p>
+    <div class="pLinks"><a data-theorem="Bearing.paired" href="#library">Angular bound →</a><a data-theorem="Bearing.Audit.measured" href="#library">Minimum mistakes →</a><a data-theorem="Bearing.Audit.fitted_threshold" href="#library">Pair 21 threshold →</a><a href="data/controllers/margins.json" download>Angles and margins ↓</a></div>
+  </section>
+  <section id="clocked">
+    <div class="overline">06 &nbsp; / &nbsp; A constructed memory</div>
+    <h2>Two answers at one operating point</h2>
+    <p>A cue arrives once. A second sign can record the newest bit or track which way a probe points. The two signs agree in both training examples. Try separating them. The circuit keeps the initial cue in its mean and writes the second answer into a pair of channels.</p>
+    <div class="proofLab">
+      <div class="knobs">
+        <fieldset><legend>Task</legend><div>
+          <button id="modeCopy" aria-pressed="true">Write bits</button><button id="modeTurn" aria-pressed="false">Track turns</button>
+        </div></fieldset>
+        <fieldset><legend>Initial cue</legend><div>
+          <button id="cueMinus" aria-pressed="false">−</button><button id="cuePlus" aria-pressed="true">+</button>
+        </div></fieldset>
+        <fieldset><legend>Advance one step</legend><div>
+          <button id="writeMinus">Write −</button><button id="writePlus">Write +</button>
+        </div></fieldset>
+        <div class="bitHistory"><span id="wordLabel">Last eight bits</span><output id="clockedWord"></output></div>
+        <button id="clockedReset">Reset</button>
+      </div>
+      <div id="turnDemo" hidden>
+        <button id="flipEarlier">Change the first turn</button>
+        <div><strong id="turnTitle"></strong><p id="turnExplain"></p></div>
+      </div>
+      <div class="clockedKey"><span id="clockedSite"></span><span>Low <i></i> High</span></div>
+      <div id="clockedGrid" role="img" aria-label="Channel activity by bank"></div>
+      <div class="clockedRead" aria-live="polite" aria-atomic="true">
+        <div><span>Mean · old cue</span><b id="clockedOld"></b></div>
+        <div><span id="freshLabel">B − C · new bit</span><b id="clockedFresh"></b></div>
+        <div><span>Combination</span><b id="clockedPair"></b></div>
+      </div>
+      <p class="tiny">Each row is a bank of 32 channels. The cue sets the initial direction in the turn task. The white outline marks the current pulse. The gold mark in row A locates the next writing site. Flipping the sign exchanges their order. The mean, which carries the cue, is unchanged. Switching the cue compares the same input history with the other initial condition.</p>
+    </div>
+    <p>How does the circuit know where to write? The strongest channel in bank A marks the next pair. A three-layer network reads this marker, the previous sign and the incoming instruction. Its 264 hidden units feed back to the same hidden layer. It needs no clock input.</p>
+    <p>In the turn task, each new observation says whether the probe made a half turn. The circuit reads the last pulse from the previous hidden output. Its two channels differ by 344 grid units. A comparison error of up to 343 units at every step leaves the direction correct, however long the journey. An error of 344 can produce a tie.</p>
+    <div class="pLinks"><a data-theorem="CodedMemory.Relay.sequence" href="#library">Three-layer equivalence →</a><a data-theorem="CodedMemory.Feedback.implements" href="#library">Hidden return →</a><a data-theorem="CodedMemory.Feedback.contact_radius" href="#library">Comparison error →</a><a data-theorem="CodedMemory.Feedback.no_finite_suffix" href="#library">Why recent inputs are insufficient →</a></div>
+    <details class="metricSheet" id="channelErrors">
+      <summary>What if all 96 stored outputs change at once?</summary>
+      <p>The next pulse is chosen by a score. It starts at 344 and has to stay positive. Here we lower the peak in bank A and raise the other 31 values by the same amount. Each unit of this error costs 62 points.</p>
+      <div class="knobs">
+        <label class="delay"><span>Change per channel &nbsp; <output id="channelRead"></output></span>
+          <input id="channelRadius" type="range" min="0" max="6" step="1" value="5" aria-label="Channel error in grid units">
+        </label>
+        <div class="bitHistory"><span>Starting score</span><output>344</output></div>
+        <div class="bitHistory"><span>Score after error</span><output id="changedScore"></output></div>
+      </div>
+      <div class="verdict" aria-live="polite"><strong id="channelStatus"></strong><p id="channelMeaning"></p></div>
+      <p class="tiny">The 304-unit circuit also corrects the four stored means. Each of the 96 hidden values, three taps and new input may change independently by up to five grid units on every return. Six can erase the pulse. Each grid unit is 1/256 of an activity unit.</p>
+      <div class="pLinks"><a data-theorem="CodedMemory.Refresh.recovery" href="#library">Recovery at every step →</a><a data-theorem="CodedMemory.Refresh.erased" href="#library">The six-unit example →</a><a data-theorem="CodedMemory.Refresh.same_step" href="#library">Recover the register →</a></div>
+    </details>
+    <h3 id="tapWeights">Why does the cue survive?</h3>
+    <p>Start with four copies of +1. The newest value has weight 7/64, the other three have weight 19/64 each. That gives (7 + 19 + 19 + 19) / 64 = 1, so the next value is +1 again. Change just the first weight to see what happens over 256 updates.</p>
+    <div class="proofLab">
+      <div class="knobs">
+        <label class="delay"><span>Direct return &nbsp; <output id="directRead"></output></span>
+          <input id="directGain" type="range" min="6" max="8" step="1" value="7" aria-label="Direct return in sixty-fourths">
+        </label>
+        <div class="bitHistory"><span>Total weight</span><output id="tapTotal"></output></div>
+        <div class="bitHistory"><span>Final cue / initial cue</span><output id="tapFinal"></output></div>
+      </div>
+      <svg id="gainChart" viewBox="0 0 600 198" role="img" aria-label="Relative cue amplitude on a logarithmic scale">
+        <g class="gainAxes"><path d="M46 16H574M46 90H574M46 164H574"/>
+          <text x="4" y="20">4×</text><text x="4" y="94">1×</text><text x="4" y="168">¼×</text>
+          <text x="45" y="192">0</text><text x="310" y="192" text-anchor="middle">128 steps</text><text x="574" y="192" text-anchor="end">256</text>
+        </g>
+        <path id="gainLow"/><path id="gainUnit"/><path id="gainHigh"/>
+        <circle id="gainPoint" cx="574" cy="90" r="5"/>
+      </svg>
+      <div class="verdict"><strong id="gainStatus"></strong><p id="gainMeaning"></p></div>
+      <p class="tiny">The curves show all three settings on a logarithmic scale. They start with four equal values. Only the middle setting is used in the 96-channel example and in the table below.</p>
+    </div>
+    <h3>What stays fixed?</h3>
+    <p id="clockedScope"></p>
+    <p>The design uses the pilot intervals. We evaluated the formulas in double precision at every possible eight-step window and checked both signs of the next observation. The Lean proofs establish the recurrence and its symmetries. The numerical check covers the actual scalar values.</p>
+    <details class="metricSheet">
+      <summary>Inspect all 50 values when the weights add up to one</summary>
+      <div class="sheetScroll" tabindex="0" role="region" aria-label="Measurement ranges and references">
+        <table><thead><tr><th scope="col">Measurement</th><th scope="col">Pilot low</th><th scope="col">Reference</th><th scope="col">Pilot high</th></tr></thead><tbody id="clockedRows"></tbody></table>
+      </div>
+      <p class="tiny">Shown to seven significant digits. The test uses unrounded numbers. For weight symmetry the lower and upper bounds are both exactly one.</p>
+    </details>
+    <p>The trained image model has a separate record. On the 96 new camera sequences, the same 38 metrics stayed at their burn-in values within tolerance across the three fits. <a href="controllers.html#zones">Compare the observed measurements →</a></p>
+    <div class="pLinks"><a data-theorem="CodedMemory.extrageneralization" href="#library">Both answers →</a><a data-theorem="CodedMemory.record_constant" href="#library">Window symmetry →</a><a data-theorem="PowerSpectrum.fixed" href="#library">Spectral entropy →</a><a data-theorem="NeutralDelay.iff_critical" href="#library">Why the weights add up to one →</a><a data-theorem="NeutralDelay.original_gain_required" href="#library">Why 7/64 →</a><a href="data/controllers/coded.json" download>Construction data ↓</a></div>
+  </section>
+  <section id="library">
+    <div class="overline">07 &nbsp; / &nbsp; Formal supplement</div>
+    <h2>Proofs and assumptions</h2>
+    <p id="proofCount"></p>
+    <div class="sourceBox">
+      <label>Topic<select id="sourceGroup"></select></label>
+      <label>Theorem<select id="sourceTheorem"></select></label>
+      <p id="sourceAbout"></p>
+      <div class="sourceStatus"><b id="sourceFile"></b><span id="sourceLine"></span></div>
+      <pre id="sourceBody" tabindex="0" aria-label="Selected Lean theorem"></pre>
+      <p class="tiny" id="sourceDeps"></p>
+      <div class="pLinks"><a id="sourceDownload" data-base="../formal/" download>Complete Lean file ↓</a><a id="checkDownload" download>Verification record ↓</a><a href="../formal/Results.md" download>Mathematical notes ↓</a></div>
+    </div>
+    <p>Each theorem is shown with its local hypotheses. Definitions and shared assumptions appear in the complete file. The Lean checks concern mathematical statements. Simulation results, approximate neural activations and the implementation of GPU kernels require separate evidence.</p>
+    <div class="pLinks"><a href="data/geometry/LST_proofs.zip" download>All proofs and verification files ↓</a><a href="../formal/README.md" download>Proof guide ↓</a><a href="../formal/verify.py" download>Verifier ↓</a><a href="../formal/lean-toolchain" download>Lean version ↓</a></div>
+  </section>
+</main>
+<footer><span>LST Flight Lab &nbsp; / &nbsp; Formal supplement</span><a href="paper.html">Read the preprint →</a></footer></div>
+<script src="data/geometry/lean.js"></script><script src="data/controllers/margins.js"></script><script src="data/controllers/zones.js"></script>
+<script src="data/controllers/coded.js"></script><script src="clocked.js"></script><script src="proofs.js"></script>
+</body></html>

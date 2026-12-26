@@ -1,0 +1,217 @@
+{
+  "database_sha256": "d22caa54dafe63569d60572a51504242381be045071e3734f8ddcf571e852634",
+  "records": [
+    {
+      "number": 1,
+      "key": "mingus",
+      "metadata": "Manuscript cover, title, author and undated status",
+      "ok": true,
+      "pdf_sha256": "7bd90fea1eadaf2ba10485ce1d0602b843834c5be2abd5278ffc4cd9dec7226d"
+    },
+    {
+      "number": 2,
+      "key": "lorenz",
+      "metadata": "Original host, title, year and author names",
+      "ok": true,
+      "pdf_sha256": "de698ddb991e4bdaec6ceabf15323deb97139917418aefd221be7e40a860d0f3"
+    },
+    {
+      "number": 3,
+      "key": "mozer",
+      "metadata": "arXiv metadata, version and author order",
+      "ok": true,
+      "pdf_sha256": "3e1b3561d3016aaf1e20bf39d2376bb4f0a86bfe5492fb118e553c66c485f4a1"
+    },
+    {
+      "number": 4,
+      "key": "gene",
+      "metadata": "Crossref DOI, title, author count and sequence, issue year, volume and locator",
+      "ok": true,
+      "pdf_sha256": "2cb3f2bf1621504667d0a2bbfa8a72ef201b9768537c20925525b07aaaed2f60"
+    },
+    {
+      "number": 5,
+      "key": "pcgrad",
+      "metadata": "Original host, title, year and author names",
+      "ok": true,
+      "pdf_sha256": "229c46e194927d3763495e03faf5d1dc5e16341b7e94e5103bcc4ba2f306a7bc"
+    },
+    {
+      "number": 6,
+      "key": "kerr",
+      "metadata": "Crossref DOI, title, author count and sequence, issue year, volume and locator",
+      "ok": true
+    },
+    {
+      "number": 7,
+      "key": "perlick",
+      "metadata": "Crossref DOI, title, author count and sequence, issue year, volume and locator",
+      "ok": true
+    },
+    {
+      "number": 8,
+      "key": "reddy",
+      "metadata": "Original host, title, year and author names",
+      "ok": true
+    },
+    {
+      "number": 9,
+      "key": "teo",
+      "metadata": "Crossref DOI, title, author count and sequence, issue year, volume and locator",
+      "ok": true,
+      "pdf_sha256": "b354c2ff112ead1fb7e37f2d0de2ceb05fcb3e63fdf3d59cf2204a853d6cb963"
+    },
+    {
+      "number": 10,
+      "key": "bakun",
+      "metadata": "Crossref DOI, title, author count and sequence, issue year, volume and locator",
+      "ok": true,
+      "pdf_sha256": "950508f5702c2f2d6395c96aaec3b17dfc8911dc80695e788cd04a2e3bafed3e"
+    },
+    {
+      "number": 11,
+      "key": "bozzola",
+      "metadata": "Crossref DOI, title, author count and sequence, issue year, volume and locator",
+      "ok": true,
+      "pdf_sha256": "de186deae75e2f27e9bdfe22ea357ba4ce269a7b3f29335c49cfc2355382be10"
+    },
+    {
+      "number": 12,
+      "key": "blackhole",
+      "metadata": "Pinned GitHub file compared with bundled source",
+      "ok": true
+    },
+    {
+      "number": 13,
+      "key": "james",
+      "metadata": "Crossref DOI, title, author count and sequence, issue year, volume and locator",
+      "ok": true,
+      "pdf_sha256": "2b1cbdb7816fd7585bbe1d9fecba2cb932be67d02f9208d175dda9aa88d4738f"
+    },
+    {
+      "number": 14,
+      "key": "wright",
+      "metadata": "Original host, title, year and author names",
+      "ok": true
+    },
+    {
+      "number": 15,
+      "key": "hu",
+      "metadata": "Crossref DOI, title, author count and sequence, issue year, volume and locator",
+      "ok": true
+    },
+    {
+      "number": 16,
+      "key": "foort",
+      "metadata": "arXiv metadata, version and author order",
+      "ok": true,
+      "pdf_sha256": "986b68d1acafc2f5753a58d31c6e8ccef2177ce26781a190b80d7cce921c531c"
+    },
+    {
+      "number": 17,
+      "key": "song",
+      "metadata": "arXiv metadata, version and author order",
+      "ok": true
+    },
+    {
+      "number": 18,
+      "key": "attention",
+      "metadata": "Original host, title, year and author names",
+      "ok": true
+    },
+    {
+      "number": 19,
+      "key": "vit",
+      "metadata": "arXiv metadata, version and author order",
+      "ok": true,
+      "pdf_sha256": "8ce7b83971a14508ca711a27c875c9b6914c4f6767cf3150fb1ca6c07aa056d6"
+    },
+    {
+      "number": 20,
+      "key": "vit5",
+      "metadata": "arXiv metadata, version and author order",
+      "ok": true,
+      "pdf_sha256": "5d93f54a43b1edf953d263024b47992faaf82da164f8e24e74df9c20fbdc774d"
+    },
+    {
+      "number": 21,
+      "key": "yang",
+      "metadata": "arXiv metadata, version and author order",
+      "ok": true,
+      "pdf_sha256": "fb728f4f9b9e4a35d5978477d0718abdf59830fb2e404fbbfe15238ed554e589"
+    },
+    {
+      "number": 22,
+      "key": "rope",
+      "metadata": "Crossref DOI, title, author count and sequence, issue year, volume and locator",
+      "ok": true
+    },
+    {
+      "number": 23,
+      "key": "periln",
+      "metadata": "Original host, title, year and author names",
+      "ok": true
+    },
+    {
+      "number": 24,
+      "key": "ssim",
+      "metadata": "Crossref DOI, title, author count and sequence, issue year, volume and locator",
+      "ok": true,
+      "pdf_sha256": "c83f6f0f5357eb2714ce084d97bef4006358574d06ba546210e505149438b489"
+    },
+    {
+      "number": 25,
+      "key": "schneider",
+      "metadata": "Crossref DOI, title, author count and sequence, issue year, volume and locator",
+      "ok": true,
+      "pdf_sha256": "bfa7dbbd684ba49d90ab76eca1d751128f0d237dc375aae080da9f7de558893a"
+    },
+    {
+      "number": 26,
+      "key": "chang",
+      "metadata": "Crossref DOI, title, author count and sequence, issue year, volume and locator",
+      "ok": true,
+      "pdf_sha256": "a8bdd0fada6ff15cbd0dfd32906f265fd5d7d9870c6d598df02dcc3758ce8f26"
+    },
+    {
+      "number": 27,
+      "key": "maass",
+      "metadata": "Crossref DOI, title, author count and sequence, issue year, volume and locator and definition in section 8 on pp. 2547 and 2549",
+      "ok": true,
+      "pdf_sha256": "f916899223366a71730525ac6aea61554ef7d5e5205866443f64c584b0b917b5"
+    },
+    {
+      "number": 28,
+      "key": "edge",
+      "metadata": "Crossref DOI, title, author count and sequence, issue year, volume and locator and perturbation test on pp. 326 and 327",
+      "ok": true,
+      "pdf_sha256": "9508641fce58c3a10c59b830cede8e03991d83a743c60977533b143cb8423f13"
+    },
+    {
+      "number": 29,
+      "key": "cybenko",
+      "metadata": "Crossref DOI, title, author count and sequence, issue year, volume and locator",
+      "ok": true
+    },
+    {
+      "number": 30,
+      "key": "werbos",
+      "metadata": "Crossref DOI, title, author count and sequence, issue year, volume and locator",
+      "ok": true
+    },
+    {
+      "number": 31,
+      "key": "leabra",
+      "metadata": "Crossref DOI, title, author count and sequence, issue year, volume and locator",
+      "ok": true
+    },
+    {
+      "number": 32,
+      "key": "gonon",
+      "metadata": "Crossref DOI, title, author count and sequence, issue year, volume and locator",
+      "ok": true
+    }
+  ],
+  "checked": 32,
+  "total": 32
+}

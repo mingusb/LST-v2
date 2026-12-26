@@ -1,0 +1,92 @@
+{
+  "file": "Transmission.lean",
+  "sha256": "e225ccf4978dbb71630a544540965162ef7d7991336fb130f28a2d77f6b84c05",
+  "lean": "Lean (version 4.8.0, x86_64-w64-windows-gnu, commit df668f00e6c0, Release)",
+  "public_theorems": 24,
+  "dependencies": {
+    "Transmission.Loop.invariant": [],
+    "Transmission.Signal.upper": [],
+    "Transmission.Signal.read": [],
+    "Transmission.Signal.lower": [],
+    "Transmission.Signal.neutral": [],
+    "Transmission.Signal.transfer": [],
+    "Transmission.Signal.drift": [],
+    "Transmission.Signal.unique": [],
+    "Transmission.Signal.robust_transfer": [],
+    "Transmission.Registers.represented": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Transmission.Registers.next": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Transmission.Registers.safe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Transmission.Registers.sum_invariant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Transmission.Registers.observed": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "Transmission.Registers.keeps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Transmission.Registers.tight": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "Transmission.Registers.exact_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Transmission.Registers.shrinks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Transmission.Registers.lifetime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Transmission.Registers.unseen_orientation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Transmission.Registers.fitted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Transmission.Registers.answers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Transmission.Registers.noisy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Transmission.Registers.collision": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

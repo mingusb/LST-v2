@@ -1,0 +1,125 @@
+{
+  "file": "HiddenFeedback.lean",
+  "sha256": "03122deba654a6c4347e369585cdb2aaeeeb2487d4cba7d62f45ec1353fcf6ff",
+  "lean": "Lean (version 4.8.0, x86_64-w64-windows-gnu, commit df668f00e6c0, Release)",
+  "public_theorems": 47,
+  "dependencies": {
+    "HiddenFeedback.selfConnect_commutes": [],
+    "HiddenFeedback.run_commutes": [
+      "propext"
+    ],
+    "HiddenFeedback.eliminate_intermediate": [],
+    "HiddenFeedback.mozer_destination": [],
+    "HiddenFeedback.generec_free_hidden": [],
+    "HiddenFeedback.generec_clamped": [],
+    "HiddenFeedback.same_hidden_layer": [],
+    "HiddenFeedback.fold_weights": [],
+    "HiddenFeedback.close_exact": [
+      "propext"
+    ],
+    "HiddenFeedback.uniform_horizon": [
+      "propext"
+    ],
+    "HiddenFeedback.identical_operator": [],
+    "HiddenFeedback.uat_self_connection": [
+      "propext"
+    ],
+    "HiddenFeedback.readout_transfer": [
+      "propext"
+    ],
+    "HiddenFeedback.residual_exact": [
+      "Quot.sound",
+      "propext"
+    ],
+    "HiddenFeedback.finite_horizon_equivalence": [
+      "Quot.sound",
+      "propext"
+    ],
+    "HiddenFeedback.Temporal.factor_hidden": [
+      "Quot.sound"
+    ],
+    "HiddenFeedback.Temporal.residual_step_eq": [
+      "Quot.sound"
+    ],
+    "HiddenFeedback.Temporal.taps_exact": [],
+    "HiddenFeedback.Temporal.unroll_exact": [],
+    "HiddenFeedback.Temporal.four_forward": [
+      "Quot.sound"
+    ],
+    "HiddenFeedback.Temporal.exchange": [],
+    "HiddenFeedback.Temporal.bptt_exact": [],
+    "HiddenFeedback.Temporal.bptt_weights": [],
+    "HiddenFeedback.Temporal.residual_family_eq": [
+      "Quot.sound"
+    ],
+    "HiddenFeedback.Temporal.four_formulations": [
+      "Quot.sound"
+    ],
+    "HiddenFeedback.Leabra.expansion": [
+      "propext"
+    ],
+    "HiddenFeedback.Leabra.local_gradient": [
+      "propext"
+    ],
+    "HiddenFeedback.Leabra.frozen_direction": [
+      "propext"
+    ],
+    "HiddenFeedback.Leabra.bptt_leabra": [
+      "propext"
+    ],
+    "HiddenFeedback.Leabra.equal_phases": [
+      "propext"
+    ],
+    "HiddenFeedback.Leabra.task_update_differs": [
+      "propext"
+    ],
+    "HiddenFeedback.Leabra.trained_approximation": [],
+    "HiddenFeedback.Leabra.trained_equivalence": [
+      "Quot.sound",
+      "propext"
+    ],
+    "HiddenFeedback.Reservoir.mask_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HiddenFeedback.Reservoir.allowed_in_supergraph": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HiddenFeedback.Reservoir.liquid_transfer": [],
+    "HiddenFeedback.Reservoir.same_observations": [],
+    "HiddenFeedback.Reservoir.same_history": [],
+    "HiddenFeedback.Reservoir.chain_support": [
+      "Quot.sound",
+      "propext"
+    ],
+    "HiddenFeedback.Reservoir.shift_step": [
+      "Quot.sound",
+      "propext"
+    ],
+    "HiddenFeedback.Reservoir.window_solves": [
+      "Quot.sound",
+      "propext"
+    ],
+    "HiddenFeedback.Reservoir.unique_window": [
+      "Quot.sound",
+      "propext"
+    ],
+    "HiddenFeedback.Reservoir.delay_ESN_exact": [
+      "Quot.sound",
+      "propext"
+    ],
+    "HiddenFeedback.Reservoir.liquid_window": [
+      "Quot.sound",
+      "propext"
+    ],
+    "HiddenFeedback.Reservoir.collision": [],
+    "HiddenFeedback.Reservoir.fading_to_reservoir": [
+      "Quot.sound",
+      "propext"
+    ],
+    "HiddenFeedback.Reservoir.six_formulations": [
+      "Quot.sound"
+    ]
+  }
+}

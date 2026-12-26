@@ -1,0 +1,61 @@
+#patchLab{background:#0b111a;color:var(--ink);margin:28px 0 34px;padding:clamp(14px,3vw,29px);border:1px solid #344251;border-radius:9px;scroll-margin-top:28px;font:14px/1.5 "Segoe UI",sans-serif}
+#patchLab h3{margin:0;font-size:clamp(18px,2vw,24px);font-weight:560}
+#patchLab .overline{font-size:11px;letter-spacing:.1em;color:var(--cyan);margin-bottom:6px}
+.vlNote{margin:11px 0;color:#b6c6d8;font:14px/1.6 "Segoe UI",sans-serif}
+.vlHead,.vlTitle,.vlFoot,.vlCoord,.vlConfig,#vlBlocks{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.vlHead,.vlConfig,.vlFoot{flex-wrap:wrap}
+.vlTitle{font:12px/1.4 var(--mono);margin:6px 0 9px;gap:4px;color:#adbdce}
+.vlTitle strong{font:500 14px/1.2 "Segoe UI",sans-serif;color:#f1f6fc}
+.vlSensor{display:grid;grid-template-columns:2fr 1fr 2fr;gap:clamp(9px,1.7vw,20px);margin:17px 0 0}
+.vlGrid{position:relative}
+#patchLab canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+#vlPatches{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(4,1fr)}
+#vlPatches button,#patchLab .vlCells button{display:block;border:0;background:none;padding:0;min-height:0;min-width:0;border-radius:0;position:relative;box-shadow:inset 0 0 0 .5px #ffffff4d;touch-action:manipulation}
+#vlPatches button:is(:hover,:focus-visible,[aria-pressed=true]),#patchLab .vlCells button.current{outline:2px solid var(--gold);outline-offset:-1px;z-index:1;box-shadow:inset 0 0 0 2px #0008}
+#vlPatches button:focus-visible{outline-color:var(--cyan)}
+#patchZoom{outline:2px solid var(--gold);outline-offset:1px}
+.vlFoot{font-size:12px;line-height:1.5;color:var(--sub);margin:11px 0 0;gap:6px 18px}
+.vlFoot a{font:inherit}
+.vlConfig,.vlCoord{border-top:1px solid var(--line);margin:20px 0 14px;padding-top:17px}
+#vlBlocks{gap:5px}
+#vlBlocks button{width:36px;padding:2px;min-height:34px;font:14px var(--mono)}
+.vlHeads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.vlCells{display:grid;grid-template-columns:repeat(8,1fr);gap:1px;aspect-ratio:2/1}
+#patchLab .vlCells button{box-shadow:none;outline-offset:-2px}
+#patchLab .vlCells button:is(:hover,:focus-visible){outline:2px solid white}
+.vlCells.vlReg{grid-template-columns:repeat(4,1fr);margin-top:6px;aspect-ratio:13/1}
+.vlFoot i{display:inline-block;background:linear-gradient(90deg,#172438,#23878b,#95f5d6);width:70px;height:7px;border-radius:1px;margin-right:7px;vertical-align:middle}
+.vlFoot .vlSigned{background:linear-gradient(90deg,#79bfff,#172438,#ffc183)}
+#vlRead{font:13px/1.55 var(--mono);color:#d7eee7;min-height:3.3em;background:#141e2a;padding:10px 13px;margin-top:13px}
+.vlCoord{justify-content:flex-start;font-size:14px}
+.vlCoord output{color:var(--gold);min-width:2ch;font:15px var(--mono)}
+.vlCoord input{flex:1 1 60px;min-width:20px;max-width:100%}
+.vlStrip{display:grid;grid-template-columns:126px minmax(45px,1fr) 68px;gap:10px;align-items:center;font-size:13px;margin:4px 0}
+.vlStrip>div{display:grid;grid-auto-flow:column;gap:0;height:15px}
+.vlStrip b{color:var(--gold);font:13px var(--mono);text-align:right}
+.vlStrip i{display:block;min-width:0}
+.vlStrip i.selected{outline:1px solid #fff;z-index:1}
+.vlStrip.vlTotal{border-top:1px solid var(--line);padding-top:6px}
+#vlDelay{border:solid var(--line);border-width:1px 0;margin:16px 0;padding:12px 0}
+#vlDelay summary{cursor:pointer;color:var(--gold)}
+#patchLab [hidden]{display:none!important}
+@media(max-width:880px){.vlSensor{grid-template-columns:2fr 1fr}.vlSensor>div:last-child{grid-column:1/-1;display:grid;grid-template-columns:2fr 1fr;gap:12px;align-items:center}.vlSensor>div:last-child>div{grid-column:2;grid-row:1;display:block}.vlSensor>div:last-child>div span{display:block}.vlHeads{gap:8px}.vlHeads .vlTitle{flex-wrap:wrap}.vlHeads .vlTitle span{font-size:11px}.vlHeads .vlTitle strong{font-size:13px}}
+@media(max-width:550px){.vlHeads{grid-template-columns:1fr}.vlHeads>div{display:grid;grid-template-columns:82px 1fr;column-gap:9px}.vlHeads .vlTitle{grid-row:1/3;display:flex;flex-direction:column;justify-content:center;align-items:start}.vlStrip{grid-template-columns:85px minmax(44px,1fr) 52px;font-size:11px;gap:5px}.vlStrip b{font-size:11px}.vlConfig{gap:8px}.vlSensor .vlTitle span{display:none}.vlNote,#vlRead{font-size:13px}}
+@media print{#patchLab,.proofLinks{display:none!important}}
+#vlHeads .vlTitle{flex-wrap:wrap}
+#vlHeads .vlTitle span{color:var(--cyan)}
+#vlHeads .vlReg button{min-height:10px}
+.vlDivider{height:1px;background:var(--line);margin:19px 0 16px}
+.vlFeatures{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+.vlFeatures div{padding:6px 3px;min-width:0;font:12px var(--mono);text-align:center}
+.vlFeatures small{display:block;margin-top:3px;font-size:10px}
+.vlTime{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.vlTime>div{display:grid;grid-template-columns:1.3fr repeat(4,minmax(0,1fr));gap:2px;align-items:center}
+.vlTime span{font:12px var(--mono);color:var(--sub);text-align:center;padding:5px 0}
+.vlTime span:first-child,.vlTime span:nth-child(5n+1){text-align:left}
+.vlTime b{font:12px var(--mono);padding:6px 0;text-align:center}
+#patchLab .vlSource{color:var(--muted);font-size:12.5px}
+#patchLab .vlConfig>span{white-space:nowrap}
+#patchLab .vlReg button:focus-visible{outline-color:white}
+@media(max-width:720px){.vlTime{grid-template-columns:1fr}.vlFeatures{grid-template-columns:repeat(4,minmax(0,1fr))}.vlStrip{grid-template-columns:94px minmax(45px,1fr) 62px;gap:5px}}
+@media(max-width:390px){#vlBlocks button{width:31px}.vlStrip,.vlStrip b{font-size:11px}.vlStrip{grid-template-columns:77px minmax(40px,1fr) 53px}}

@@ -1,0 +1,41 @@
+{
+  "file": "Maintenance.lean",
+  "sha256": "6b71e357bfed7c6447eb7bbb21db1bf5a9b398990befc08c0bcda2879f079ab9",
+  "lean": "Lean (version 4.8.0, x86_64-w64-windows-gnu, commit df668f00e6c0, Release)",
+  "public_theorems": 13,
+  "dependencies": {
+    "Maintenance.Constant.allowed": [],
+    "Maintenance.Constant.possible": [],
+    "Maintenance.Constant.joint": [],
+    "Maintenance.Constant.midpoint_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Maintenance.Constant.midpoint_optimal": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "Maintenance.Control.winners_invariant": [],
+    "Maintenance.Control.select_action": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "Maintenance.Control.maintain": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "Maintenance.Control.invariant_iff": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "Maintenance.Control.conflicting_outcomes": [],
+    "Maintenance.Control.causal_order_matters": [],
+    "Maintenance.Control.fewer_rows": [],
+    "Maintenance.Control.joint_action_required": []
+  }
+}

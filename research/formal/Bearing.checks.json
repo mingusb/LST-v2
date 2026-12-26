@@ -1,0 +1,82 @@
+{
+  "file": "Bearing.lean",
+  "sha256": "5f670a72c1b0c52aae63b6d353847eb077d4be4d3b1364a47ca7e82b72168362",
+  "lean": "Lean (version 4.8.0, x86_64-w64-windows-gnu, commit df668f00e6c0, Release)",
+  "public_theorems": 18,
+  "dependencies": {
+    "Bearing.closer": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "Bearing.margin": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "Bearing.by_error": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bearing.mirror": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "Bearing.paired": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "Bearing.separates": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "Bearing.distinct_states": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "Bearing.Audit.either_way": [],
+    "Bearing.Audit.lower_bound": [],
+    "Bearing.Audit.achieved_if": [
+      "propext"
+    ],
+    "Bearing.Audit.mismatch_codes": [
+      "propext"
+    ],
+    "Bearing.Audit.cell_append": [
+      "propext"
+    ],
+    "Bearing.Audit.off_diagonal": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "Bearing.Audit.table": [
+      "propext"
+    ],
+    "Bearing.Audit.count": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "Bearing.Audit.measured": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "Bearing.Audit.early_fails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bearing.Audit.fitted_threshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}
